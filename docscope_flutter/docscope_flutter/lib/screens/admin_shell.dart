@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../widgets/theme.dart';
 import 'admin_dashboard_screen.dart';
@@ -87,7 +86,7 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
                   const SizedBox(width: 8),
                   Text(
                     'DocScope Admin',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -221,7 +220,7 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
                         ApiService.companyName.isNotEmpty
                             ? ApiService.companyName
                             : 'DocScope Sovereign',
-                        style: GoogleFonts.inter(
+                        style: DS.sans(
                           fontSize: 15, fontWeight: FontWeight.w700, color: DS.textPrimary,
                         ),
                         maxLines: 1,
@@ -229,8 +228,8 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
                       ),
                       Text(
                         'Sovereign AI Knowledge Vault • Admin',
-                        style: GoogleFonts.inter(
-                          fontSize: 10, color: DS.indigo, fontWeight: FontWeight.w600,
+                        style: DS.sans(
+                          fontSize: 12, color: DS.textMuted, fontWeight: FontWeight.w400,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -254,9 +253,9 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
             margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: DS.primary.withOpacity(0.08),
+              color: DS.card,
+              border: Border.all(color: DS.border),
               borderRadius: BorderRadius.circular(DS.r12),
-              border: Border.all(color: DS.primary.withOpacity(0.2)),
             ),
             child: Row(children: [
               Container(
@@ -267,16 +266,16 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
                 ),
                 child: Center(child: Text(
                   (ApiService.username.isNotEmpty ? ApiService.username[0] : 'A').toUpperCase(),
-                  style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
+                  style: DS.sans(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                 )),
               ),
               const SizedBox(width: 10),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(ApiService.username.isNotEmpty ? ApiService.username : 'Admin', style: GoogleFonts.inter(
+                Text(ApiService.username.isNotEmpty ? ApiService.username : 'Admin', style: DS.sans(
                   fontSize: 13, fontWeight: FontWeight.w600, color: DS.textPrimary,
                 ), overflow: TextOverflow.ellipsis),
-                Text('Administrator', style: GoogleFonts.inter(
-                  fontSize: 11, color: DS.indigo,
+                Text('Administrator', style: DS.sans(
+                  fontSize: 12, color: DS.textMuted,
                 )),
               ])),
             ]),
@@ -358,7 +357,7 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
         child: Row(children: [
           Icon(icon, size: 16, color: color ?? DS.textSecondary),
           const SizedBox(width: 12),
-          Text(label, style: GoogleFonts.inter(
+          Text(label, style: DS.sans(
             fontSize: 13, color: color ?? DS.textSecondary,
           )),
         ]),

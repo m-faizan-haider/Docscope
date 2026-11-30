@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../widgets/theme.dart';
 import 'registration_screen.dart';
@@ -166,7 +165,6 @@ class _LoginScreenState extends State<LoginScreen>
           decoration: BoxDecoration(
             color: DS.emerald.withOpacity(0.1),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: DS.emerald.withOpacity(0.3)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -182,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen>
               const SizedBox(width: 8),
               Text(
                 'ENTERPRISE DOCUMENT VAULT • ON-PREMISE',
-                style: GoogleFonts.jetBrainsMono(
+                style: DS.mono(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                   color: DS.emerald,
@@ -214,9 +212,9 @@ class _LoginScreenState extends State<LoginScreen>
             const SizedBox(width: 14),
             Text(
               'DocScope',
-              style: GoogleFonts.inter(
-                fontSize: 32,
-                fontWeight: FontWeight.w800,
+              style: DS.serif(
+                fontSize: 36,
+                fontWeight: FontWeight.w500,
                 color: Colors.white,
                 letterSpacing: -0.8,
               ),
@@ -227,7 +225,7 @@ class _LoginScreenState extends State<LoginScreen>
 
         Text(
           'Secure AI Document Intelligence Platform with role-based vector partitioning, real-time prompt injection filtering, and faithfulness validation.',
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 14,
             color: DS.textSecondary,
             height: 1.55,
@@ -340,7 +338,7 @@ class _LoginScreenState extends State<LoginScreen>
               Expanded(
                 child: Text(
                   '100% Air-Gapped • PostgreSQL 16 • ChromaDB 0.5 • Local Ollama',
-                  style: GoogleFonts.inter(
+                  style: DS.sans(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: DS.textSecondary,
@@ -363,9 +361,9 @@ class _LoginScreenState extends State<LoginScreen>
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: DS.card.withOpacity(0.7),
+        color: DS.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: DS.border.withOpacity(0.8)),
+        border: Border.all(color: DS.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -375,16 +373,16 @@ class _LoginScreenState extends State<LoginScreen>
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.12),
+                  color: DS.hover,
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Icon(icon, color: color, size: 15),
+                child: Icon(icon, color: DS.primary, size: 15),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.inter(
+                  style: DS.sans(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: DS.textPrimary,
@@ -397,7 +395,7 @@ class _LoginScreenState extends State<LoginScreen>
           const SizedBox(height: 8),
           Text(
             desc,
-            style: GoogleFonts.inter(
+            style: DS.sans(
               fontSize: 11,
               color: DS.textSecondary,
               height: 1.4,
@@ -412,16 +410,9 @@ class _LoginScreenState extends State<LoginScreen>
     return Container(
       padding: EdgeInsets.all(isCompact ? 20 : 28),
       decoration: BoxDecoration(
-        color: DS.card.withOpacity(0.85),
+        color: DS.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: DS.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.25),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -450,15 +441,15 @@ class _LoginScreenState extends State<LoginScreen>
                   children: [
                     Text(
                       'Workspace Login',
-                      style: GoogleFonts.inter(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                      style: DS.serif(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
                         color: DS.textPrimary,
                       ),
                     ),
                     Text(
                       'Authenticate to your departmental enclave',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 11,
                         color: DS.textSecondary,
                       ),
@@ -477,10 +468,10 @@ class _LoginScreenState extends State<LoginScreen>
           TextField(
             controller: _usernameCtrl,
             focusNode: _userFocus,
-            style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+            style: DS.sans(fontSize: 13, color: DS.textPrimary),
             decoration: InputDecoration(
               hintText: 'e.g. admin or employee_it',
-              hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+              hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
               prefixIcon: const Icon(Icons.person_outline, size: 16),
               prefixIconColor: DS.textSecondary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -496,10 +487,10 @@ class _LoginScreenState extends State<LoginScreen>
             controller: _passwordCtrl,
             focusNode: _passFocus,
             obscureText: _obscure,
-            style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+            style: DS.sans(fontSize: 13, color: DS.textPrimary),
             decoration: InputDecoration(
               hintText: '••••••••',
-              hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+              hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
               prefixIcon: const Icon(Icons.lock_outline, size: 16),
               prefixIconColor: DS.textSecondary,
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -522,10 +513,10 @@ class _LoginScreenState extends State<LoginScreen>
             const SizedBox(height: 6),
             TextField(
               controller: _serverAddressCtrl,
-              style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+              style: DS.sans(fontSize: 13, color: DS.textPrimary),
               decoration: InputDecoration(
                 hintText: 'http://192.168.100.91:8080',
-                hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+                hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
                 prefixIcon: const Icon(Icons.lan_outlined, size: 16),
                 prefixIconColor: DS.textSecondary,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -535,7 +526,7 @@ class _LoginScreenState extends State<LoginScreen>
             const SizedBox(height: 4),
             Text(
               'Emulator: http://10.0.2.2:8080 · Phone (Wi-Fi): http://<laptop-ip>:8080',
-              style: GoogleFonts.inter(fontSize: 10, color: DS.textMuted),
+              style: DS.sans(fontSize: 10, color: DS.textMuted),
             ),
             const SizedBox(height: 16),
           ],
@@ -548,7 +539,6 @@ class _LoginScreenState extends State<LoginScreen>
               decoration: BoxDecoration(
                 color: DS.rose.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: DS.rose.withOpacity(0.3)),
               ),
               child: Row(
                 children: [
@@ -557,7 +547,7 @@ class _LoginScreenState extends State<LoginScreen>
                   Expanded(
                     child: Text(
                       _error!,
-                      style: GoogleFonts.inter(fontSize: 12, color: DS.roseText),
+                      style: DS.sans(fontSize: 12, color: DS.roseText),
                     ),
                   ),
                   TextButton(
@@ -568,7 +558,7 @@ class _LoginScreenState extends State<LoginScreen>
                     ),
                     child: Text(
                       'Retry',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: DS.textPrimary,
@@ -587,7 +577,7 @@ class _LoginScreenState extends State<LoginScreen>
             child: ElevatedButton(
               onPressed: _loading ? null : _login,
               style: ElevatedButton.styleFrom(
-                backgroundColor: DS.indigo,
+                backgroundColor: DS.primarySolid,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -610,7 +600,7 @@ class _LoginScreenState extends State<LoginScreen>
                         children: [
                           Text(
                             'Sign In to Workspace',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
@@ -633,7 +623,7 @@ class _LoginScreenState extends State<LoginScreen>
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   '1-CLICK DEMO ACCESS',
-                  style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: DS.textMuted, letterSpacing: 0.5),
+                  style: DS.sans(fontSize: 10, fontWeight: FontWeight.w700, color: DS.textMuted, letterSpacing: 0.5),
                 ),
               ),
               Expanded(child: Divider(color: DS.border.withOpacity(0.4))),
@@ -650,7 +640,7 @@ class _LoginScreenState extends State<LoginScreen>
                 child: _demoRolePill(
                   label: 'Faizan (Owner)',
                   icon: Icons.shield_rounded,
-                  color: DS.indigo,
+                  color: DS.textSecondary,
                   user: 'faizan',
                   pass: const String.fromEnvironment('DEMO_OWNER_PASS'),
                 ),
@@ -660,7 +650,7 @@ class _LoginScreenState extends State<LoginScreen>
                 child: _demoRolePill(
                   label: 'Apex (Admin)',
                   icon: Icons.apartment_rounded,
-                  color: DS.emerald,
+                  color: DS.textSecondary,
                   user: 'admin',
                   pass: const String.fromEnvironment('DEMO_ADMIN_PASS'),
                 ),
@@ -691,14 +681,14 @@ class _LoginScreenState extends State<LoginScreen>
                     children: [
                       Text(
                         "New to DocScope? ",
-                        style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                        style: DS.sans(fontSize: 12, color: DS.textSecondary),
                       ),
                       Text(
                         "Register your company →",
-                        style: GoogleFonts.inter(
+                        style: DS.sans(
                           fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: DS.cyan,
+                          fontWeight: FontWeight.w600,
+                          color: DS.primary,
                         ),
                       ),
                     ],
@@ -738,7 +728,7 @@ class _LoginScreenState extends State<LoginScreen>
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(DS.r8),
-            border: Border.all(color: color.withOpacity(0.35)),
+            border: Border.all(color: DS.border),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -748,7 +738,7 @@ class _LoginScreenState extends State<LoginScreen>
               Flexible(
                 child: Text(
                   label,
-                  style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: color),
+                  style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: color),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -762,7 +752,7 @@ class _LoginScreenState extends State<LoginScreen>
   Widget _fieldLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.inter(
+      style: DS.sans(
         fontSize: 12,
         fontWeight: FontWeight.w500,
         color: DS.textSecondary,

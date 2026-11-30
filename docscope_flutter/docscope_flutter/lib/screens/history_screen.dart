@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
 import '../widgets/theme.dart';
@@ -119,7 +118,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
             title: Text(
               q.queryText,
-              style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary, fontWeight: FontWeight.w500),
+              style: DS.sans(fontSize: 13, color: DS.textPrimary, fontWeight: FontWeight.w500),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -143,7 +142,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   padding: const EdgeInsets.all(DS.s12),
                   child: SelectableText(
                     q.answer!,
-                    style: GoogleFonts.inter(fontSize: 13, color: DS.textSecondary, height: 1.6),
+                    style: DS.sans(fontSize: 13, color: DS.textSecondary, height: 1.6),
                   ),
                 ),
               ],
@@ -154,7 +153,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     const Icon(Icons.access_time, size: 11, color: DS.textMuted),
                     const SizedBox(width: 4),
-                    Text(q.createdAt!, style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted)),
+                    Text(q.createdAt!, style: DS.sans(fontSize: 11, color: DS.textMuted)),
                   ]),
                 ),
               ],

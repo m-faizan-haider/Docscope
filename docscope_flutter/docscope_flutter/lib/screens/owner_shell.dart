@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../widgets/theme.dart';
 import 'owner_dashboard_screen.dart';
@@ -86,7 +85,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                   const SizedBox(width: 8),
                   Text(
                     'DocScope Owner',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -213,7 +212,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                               children: [
                                 Text(
                                   'DocScope',
-                                  style: GoogleFonts.inter(
+                                  style: DS.sans(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w800,
                                     color: DS.textPrimary,
@@ -228,7 +227,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                                   ),
                                   child: Text(
                                     'PRO',
-                                    style: GoogleFonts.inter(
+                                    style: DS.sans(
                                       fontSize: 9,
                                       fontWeight: FontWeight.w800,
                                       color: DS.amber,
@@ -239,10 +238,10 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                             ),
                             Text(
                               'Platform Master Portal',
-                              style: GoogleFonts.inter(
+                              style: DS.sans(
                                 fontSize: 11,
-                                color: DS.cyan,
-                                fontWeight: FontWeight.w600,
+                                color: DS.textMuted,
+                                fontWeight: FontWeight.w400,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -271,9 +270,9 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
               margin: const EdgeInsets.all(12),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: DS.cyan.withOpacity(0.08),
+                color: DS.card,
+                border: Border.all(color: DS.border),
                 borderRadius: BorderRadius.circular(DS.r12),
-                border: Border.all(color: DS.cyan.withOpacity(0.3)),
               ),
               child: Row(
                 children: [
@@ -287,7 +286,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                     child: Center(
                       child: Text(
                         (ApiService.username.isNotEmpty ? ApiService.username[0] : 'F').toUpperCase(),
-                        style: GoogleFonts.inter(
+                        style: DS.sans(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
@@ -302,7 +301,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                       children: [
                         Text(
                           ApiService.username.isNotEmpty ? ApiService.username : 'Faizan',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: DS.textPrimary,
@@ -311,7 +310,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                         ),
                         Text(
                           'Platform Owner (God-Mode)',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 10,
                             color: DS.amber,
                             fontWeight: FontWeight.w600,
@@ -345,10 +344,10 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: active ? DS.indigo.withOpacity(0.15) : Colors.transparent,
+                      color: active ? DS.hover : Colors.transparent,
                       borderRadius: BorderRadius.circular(DS.r10),
                       border: Border.all(
-                        color: active ? DS.indigo.withOpacity(0.4) : Colors.transparent,
+                        color: Colors.transparent,
                       ),
                     ),
                     child: wide
@@ -356,7 +355,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                             children: [
                               Icon(
                                 active ? iconActive : iconIdle,
-                                color: active ? DS.cyan : DS.textSecondary,
+                                color: active ? DS.primary : DS.textSecondary,
                                 size: 20,
                               ),
                               const SizedBox(width: 12),
@@ -366,7 +365,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                                   children: [
                                     Text(
                                       label,
-                                      style: GoogleFonts.inter(
+                                      style: DS.sans(
                                         fontSize: 13,
                                         fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                                         color: active ? DS.textPrimary : DS.textSecondary,
@@ -374,7 +373,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                                     ),
                                     Text(
                                       desc,
-                                      style: GoogleFonts.inter(
+                                      style: DS.sans(
                                         fontSize: 10,
                                         color: active
                                             ? DS.textSecondary
@@ -389,7 +388,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                                   width: 6,
                                   height: 6,
                                   decoration: const BoxDecoration(
-                                    color: DS.cyan,
+                                    color: Colors.transparent,
                                     shape: BoxShape.circle,
                                   ),
                                 ),
@@ -398,7 +397,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                         : Center(
                             child: Icon(
                               active ? iconActive : iconIdle,
-                              color: active ? DS.cyan : DS.textSecondary,
+                              color: active ? DS.primary : DS.textSecondary,
                               size: 22,
                             ),
                           ),
@@ -432,7 +431,7 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
                           const SizedBox(width: 12),
                           Text(
                             'Sign Out',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: DS.rose,

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../widgets/theme.dart';
 import 'query_screen.dart';
@@ -79,7 +78,7 @@ class _EmployeeShellState extends State<EmployeeShell>
                       ApiService.companyName.isNotEmpty
                           ? ApiService.companyName
                           : 'DocScope Sovereign',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -91,7 +90,7 @@ class _EmployeeShellState extends State<EmployeeShell>
                       ApiService.department.isNotEmpty
                           ? '${ApiService.department} Enclave'
                           : 'Employee',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 10,
                         color: DS.cyan,
                         fontWeight: FontWeight.w600,
@@ -127,8 +126,8 @@ class _EmployeeShellState extends State<EmployeeShell>
           backgroundColor: DS.surface,
           selectedItemColor: DS.indigo,
           unselectedItemColor: DS.textSecondary,
-          selectedLabelStyle: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600),
-          unselectedLabelStyle: GoogleFonts.inter(fontSize: 11),
+          selectedLabelStyle: DS.sans(fontSize: 11, fontWeight: FontWeight.w600),
+          unselectedLabelStyle: DS.sans(fontSize: 11),
           currentIndex: _selectedIndex,
           type: BottomNavigationBarType.fixed,
           onTap: _navigate,
@@ -185,7 +184,7 @@ class _EmployeeShellState extends State<EmployeeShell>
                             ApiService.companyName.isNotEmpty
                                 ? ApiService.companyName
                                 : 'DocScope Sovereign',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 14, fontWeight: FontWeight.w700, color: DS.textPrimary,
                             ),
                             maxLines: 1,
@@ -195,7 +194,7 @@ class _EmployeeShellState extends State<EmployeeShell>
                             ApiService.department.isNotEmpty
                                 ? '${ApiService.department} Vault'
                                 : 'Knowledge Vault',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 10, color: DS.cyan, fontWeight: FontWeight.w600,
                             ),
                             maxLines: 1,
@@ -220,9 +219,9 @@ class _EmployeeShellState extends State<EmployeeShell>
                 margin: const EdgeInsets.all(10),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
-                  color: DS.primary.withOpacity(0.08),
+                  color: DS.card,
+              border: Border.all(color: DS.border),
                   borderRadius: BorderRadius.circular(DS.r12),
-                  border: Border.all(color: DS.primary.withOpacity(0.2)),
                 ),
                 child: Row(children: [
                   Container(
@@ -233,15 +232,15 @@ class _EmployeeShellState extends State<EmployeeShell>
                     ),
                     child: Center(child: Text(
                       ApiService.username.isNotEmpty ? ApiService.username[0].toUpperCase() : 'U',
-                      style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white),
+                      style: DS.sans(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white),
                     )),
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(ApiService.username, style: GoogleFonts.inter(
+                    Text(ApiService.username, style: DS.sans(
                       fontSize: 11, fontWeight: FontWeight.w600, color: DS.textPrimary,
                     ), overflow: TextOverflow.ellipsis),
-                    Text('Employee', style: GoogleFonts.inter(fontSize: 9, color: DS.textSecondary)),
+                    Text('Employee', style: DS.sans(fontSize: 9, color: DS.textSecondary)),
                   ])),
                 ]),
               ),
@@ -294,7 +293,7 @@ class _EmployeeShellState extends State<EmployeeShell>
                         child: Row(children: [
                           const Icon(Icons.logout, size: 16, color: DS.rose),
                           const SizedBox(width: 10),
-                          Text('Sign Out', style: GoogleFonts.inter(fontSize: 13, color: DS.rose)),
+                          Text('Sign Out', style: DS.sans(fontSize: 13, color: DS.rose)),
                         ]),
                       ),
                     )

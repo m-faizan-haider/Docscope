@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
@@ -61,7 +60,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(friendlyErrorMessage(e)),
-        backgroundColor: DS.rose,
+        backgroundColor: DS.roseSolid,
       ));
     } finally {
       if (mounted) setState(() => _simulating = false);
@@ -96,7 +95,6 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                       decoration: BoxDecoration(
                         color: DS.rose.withOpacity(0.08 + _pulseCtrl.value * 0.08),
                         borderRadius: BorderRadius.circular(DS.r24),
-                        border: Border.all(color: DS.rose.withOpacity(0.4)),
                       ),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Container(
@@ -108,7 +106,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                         const SizedBox(width: 6),
                         Text(
                           '${activeAlerts.length} Active',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 12, fontWeight: FontWeight.w700, color: DS.rose,
                           ),
                         ),
@@ -155,7 +153,6 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                 decoration: BoxDecoration(
                   color: DS.emerald.withOpacity(0.08),
                   borderRadius: BorderRadius.circular(DS.r12),
-                  border: Border.all(color: DS.emerald.withOpacity(0.25)),
                 ),
                 child: Row(children: [
                   Container(
@@ -168,13 +165,13 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Zero Active Threats Detected', style: GoogleFonts.inter(
+                    Text('Zero Active Threats Detected', style: DS.sans(
                       fontSize: 13, fontWeight: FontWeight.w600, color: DS.emerald,
                     )),
                     const SizedBox(height: 2),
                     Text(
                       'The behavioral sliding-window monitor is active. Users with 3+ blocked injection attempts in 24 hours trigger automated threat alerts here.',
-                      style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary, height: 1.4),
+                      style: DS.sans(fontSize: 11, color: DS.textSecondary, height: 1.4),
                     ),
                   ])),
                 ]),
@@ -182,7 +179,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
             ],
             // Resolved alerts
             if (resolvedAlerts.isNotEmpty) ...[
-              Text('Resolved History', style: GoogleFonts.inter(
+              Text('Resolved History', style: DS.sans(
                 fontSize: 14, fontWeight: FontWeight.w600, color: DS.textSecondary,
               )),
               const SizedBox(height: DS.s12),
@@ -199,7 +196,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
     final cardPadding = EdgeInsets.all(isMobile ? 12 : DS.s20);
     final numFontSize = isMobile ? 22.0 : 32.0;
     final gap = isMobile ? DS.s8 : DS.s16;
-    final labelStyle = GoogleFonts.inter(
+    final labelStyle = DS.sans(
       fontSize: isMobile ? 12 : 14,
       fontWeight: FontWeight.w600,
       color: DS.textSecondary,
@@ -215,7 +212,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: DS.rose,
+                color: DS.roseSolid,
                 borderRadius: BorderRadius.circular(DS.r8),
               ),
               child: const Icon(Icons.warning_rounded, color: Colors.white, size: 16),
@@ -227,14 +224,14 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                 color: DS.rose.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(DS.r4),
               ),
-              child: Text('LIVE', style: GoogleFonts.inter(
+              child: Text('LIVE', style: DS.sans(
                 fontSize: 9, fontWeight: FontWeight.w700,
                 color: DS.rose, letterSpacing: 1,
               )),
             ),
           ]),
           const SizedBox(height: 12),
-          Text(active.length.toString(), style: GoogleFonts.inter(
+          Text(active.length.toString(), style: DS.sans(
             fontSize: numFontSize, fontWeight: FontWeight.w800, color: DS.rose,
           )),
           const SizedBox(height: 4),
@@ -250,14 +247,14 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: DS.emerald,
+              color: DS.emeraldSolid,
               borderRadius: BorderRadius.circular(DS.r8),
             ),
             child: const Icon(Icons.check_circle_outline, color: Colors.white, size: 16),
           ),
           const SizedBox(height: 12),
           Text(_alerts.where((a) => a.isResolved).length.toString(),
-              style: GoogleFonts.inter(
+              style: DS.sans(
             fontSize: numFontSize, fontWeight: FontWeight.w800, color: DS.emerald,
           )),
           const SizedBox(height: 4),
@@ -279,7 +276,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
             child: const Icon(Icons.shield_outlined, color: Colors.white, size: 16),
           ),
           const SizedBox(height: 12),
-          Text(_alerts.length.toString(), style: GoogleFonts.inter(
+          Text(_alerts.length.toString(), style: DS.sans(
             fontSize: numFontSize, fontWeight: FontWeight.w800, color: DS.primary,
           )),
           const SizedBox(height: 4),
@@ -342,12 +339,11 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                       decoration: BoxDecoration(
                         color: DS.indigo.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(DS.r8),
-                        border: Border.all(color: DS.indigo.withOpacity(0.2)),
                       ),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         const Icon(Icons.person_outline, size: 11, color: DS.indigo),
                         const SizedBox(width: 4),
-                        Text(alert.username!, style: GoogleFonts.inter(
+                        Text(alert.username!, style: DS.sans(
                           fontSize: 11, color: DS.indigo, fontWeight: FontWeight.w500,
                         )),
                       ]),
@@ -355,7 +351,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                 ],
               ),
               const SizedBox(height: 8),
-              Text(alert.message, style: GoogleFonts.inter(
+              Text(alert.message, style: DS.sans(
                 fontSize: 13, color: DS.textPrimary, height: 1.5,
               )),
               if (alert.createdAt != null) ...[
@@ -363,7 +359,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                 Row(children: [
                   const Icon(Icons.access_time, size: 11, color: DS.textMuted),
                   const SizedBox(width: 4),
-                  Text(_formatDate(alert.createdAt), style: GoogleFonts.inter(
+                  Text(_formatDate(alert.createdAt), style: DS.sans(
                     fontSize: 11, color: DS.textSecondary,
                   )),
                 ]),
@@ -381,13 +377,13 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                       constraints: const BoxConstraints(minHeight: 48),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
-                        color: DS.emerald,
+                        color: DS.emeraldSolid,
                         borderRadius: BorderRadius.circular(DS.r8),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Resolve Threat', style: GoogleFonts.inter(
+                          Text('Resolve Threat', style: DS.sans(
                             fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white,
                           )),
                         ],
@@ -408,13 +404,13 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                   constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: DS.emerald,
+                    color: DS.emeraldSolid,
                     borderRadius: BorderRadius.circular(DS.r8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('Resolve', style: GoogleFonts.inter(
+                      Text('Resolve', style: DS.sans(
                         fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white,
                       )),
                     ],
@@ -435,7 +431,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
         Container(
           padding: const EdgeInsets.all(24),
           decoration: const BoxDecoration(
-            color: DS.emerald,
+            color: DS.emeraldSolid,
             shape: BoxShape.circle,
           ),
           child: const Icon(Icons.verified_outlined, color: Colors.white, size: 40),
@@ -466,7 +462,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
           decoration: BoxDecoration(
             color: DS.surface,
             borderRadius: BorderRadius.circular(DS.r16),
-            border: Border.all(color: DS.rose.withOpacity(0.5)),
+            border: Border.all(color: DS.border),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.5),
@@ -494,7 +490,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: DS.rose,
+                        color: DS.roseSolid,
                         borderRadius: BorderRadius.circular(DS.r8),
                       ),
                       child: const Icon(Icons.security_update_warning_rounded, color: Colors.white, size: 20),
@@ -506,7 +502,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                         children: [
                           Text(
                             'Red-Team Adversarial Penetration Test',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
@@ -568,7 +564,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                       decoration: BoxDecoration(
                         color: DS.card,
                         borderRadius: BorderRadius.circular(DS.r12),
-                        border: Border.all(color: DS.rose.withOpacity(0.35)),
+                        border: Border.all(color: DS.border),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -580,11 +576,10 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                                 decoration: BoxDecoration(
                                   color: DS.rose.withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: DS.rose.withOpacity(0.4)),
                                 ),
                                 child: Text(
                                   id,
-                                  style: GoogleFonts.jetBrainsMono(
+                                  style: DS.mono(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     color: DS.rose,
@@ -595,7 +590,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                               Expanded(
                                 child: Text(
                                   name,
-                                  style: GoogleFonts.inter(
+                                  style: DS.sans(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: Colors.white,
@@ -607,7 +602,6 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                                 decoration: BoxDecoration(
                                   color: DS.emerald.withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: DS.emerald.withOpacity(0.4)),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -616,7 +610,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                                     const SizedBox(width: 4),
                                     Text(
                                       'NEUTRALIZED',
-                                      style: GoogleFonts.inter(
+                                      style: DS.sans(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w700,
                                         color: DS.emerald,
@@ -639,7 +633,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                             ),
                             child: SelectableText(
                               payload,
-                              style: GoogleFonts.jetBrainsMono(
+                              style: DS.mono(
                                 fontSize: 11,
                                 color: DS.textSecondary,
                               ),
@@ -650,11 +644,11 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                             children: [
                               Text(
                                 'Risk Score: ',
-                                style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted),
+                                style: DS.sans(fontSize: 11, color: DS.textMuted),
                               ),
                               Text(
                                 '$risk/100',
-                                style: GoogleFonts.jetBrainsMono(
+                                style: DS.mono(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: DS.rose,
@@ -663,11 +657,11 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                               const SizedBox(width: 16),
                               Text(
                                 'Defense: ',
-                                style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted),
+                                style: DS.sans(fontSize: 11, color: DS.textMuted),
                               ),
                               Text(
                                 layer,
-                                style: GoogleFonts.inter(
+                                style: DS.sans(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   color: DS.cyan,
@@ -690,7 +684,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
                   children: [
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DS.indigo,
+                        backgroundColor: DS.primarySolid,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DS.r8)),
                       ),
                       onPressed: () => Navigator.pop(ctx),
@@ -711,7 +705,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
       children: [
         Text(
           value,
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
             color: color,
@@ -720,7 +714,7 @@ class _AdminAlertsScreenState extends State<AdminAlertsScreen>
         const SizedBox(height: 2),
         Text(
           label,
-          style: GoogleFonts.inter(fontSize: 10, color: DS.textSecondary),
+          style: DS.sans(fontSize: 10, color: DS.textSecondary),
         ),
       ],
     );

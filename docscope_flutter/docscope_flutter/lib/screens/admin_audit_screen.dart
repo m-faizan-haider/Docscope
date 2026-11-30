@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
@@ -47,14 +46,14 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Exporting SOC-2 / ISO 27001 Audit Compliance CSV...'),
-              backgroundColor: DS.emerald,
+              backgroundColor: DS.emeraldSolid,
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Could not trigger automatic download. Please verify popup permissions.'),
-              backgroundColor: DS.rose,
+              backgroundColor: DS.roseSolid,
             ),
           );
         }
@@ -64,7 +63,7 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('CSV export failed: ${friendlyErrorMessage(e)}'),
-            backgroundColor: DS.rose,
+            backgroundColor: DS.roseSolid,
           ),
         );
       }
@@ -81,14 +80,14 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Opening Executive SOC-2 & ISO 27001 Security Audit Report (Print to PDF)...'),
-              backgroundColor: DS.emerald,
+              backgroundColor: DS.emeraldSolid,
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Could not open report URL. Please check popup permissions.'),
-              backgroundColor: DS.rose,
+              backgroundColor: DS.roseSolid,
             ),
           );
         }
@@ -98,7 +97,7 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Report generation failed: ${friendlyErrorMessage(e)}'),
-            backgroundColor: DS.rose,
+            backgroundColor: DS.roseSolid,
           ),
         );
       }
@@ -140,7 +139,7 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
                     icon: const Icon(Icons.file_download_outlined, size: 18, color: DS.textSecondary),
                     label: Text(
                       'Export CSV',
-                      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
+                      style: DS.sans(fontSize: 13, fontWeight: FontWeight.w600),
                     ),
                     onPressed: _exportCsv,
                   ),
@@ -218,7 +217,7 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
           // Query text
           Text(
             log.queryText,
-            style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+            style: DS.sans(fontSize: 13, color: DS.textPrimary),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -241,7 +240,7 @@ class _AdminAuditScreenState extends State<AdminAuditScreen> {
         // Timestamp
         Text(
           _formatDate(log.createdAt),
-          style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary, height: 1.35),
+          style: DS.sans(fontSize: 12, color: DS.textSecondary, height: 1.35),
           textAlign: TextAlign.right,
         ),
       ]),

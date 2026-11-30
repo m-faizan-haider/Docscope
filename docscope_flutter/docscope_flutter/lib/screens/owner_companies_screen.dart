@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
 import '../widgets/theme.dart';
@@ -49,7 +48,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
         ),
         title: Text(
           '$action Company: ${company.name}',
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 18,
             fontWeight: FontWeight.w700,
             color: company.isActive ? DS.rose : DS.emerald,
@@ -85,7 +84,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(res['message'] ?? 'Company status updated'),
-          backgroundColor: DS.emerald,
+          backgroundColor: DS.emeraldSolid,
         ),
       );
       _load();
@@ -94,7 +93,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(friendlyErrorMessage(e)),
-          backgroundColor: DS.rose,
+          backgroundColor: DS.roseSolid,
         ),
       );
     }
@@ -137,7 +136,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                   children: [
                     Text(
                       'Onboard New Company',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: DS.textPrimary,
@@ -249,7 +248,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                             const SizedBox(width: 6),
                             Text(
                               'Company Administrator Credentials',
-                              style: GoogleFonts.inter(
+                              style: DS.sans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: DS.textPrimary,
@@ -299,7 +298,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Please fill in all required fields'),
-                            backgroundColor: DS.rose,
+                            backgroundColor: DS.roseSolid,
                           ),
                         );
                         return;
@@ -323,7 +322,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                         messenger.showSnackBar(
                           SnackBar(
                             content: Text("Company '$name' successfully onboarded!"),
-                            backgroundColor: DS.emerald,
+                            backgroundColor: DS.emeraldSolid,
                           ),
                         );
                         _load();
@@ -332,7 +331,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                         messenger.showSnackBar(
                           SnackBar(
                             content: Text(friendlyErrorMessage(e)),
-                            backgroundColor: DS.rose,
+                            backgroundColor: DS.roseSolid,
                           ),
                         );
                       }
@@ -388,7 +387,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Onboard New Company'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: DS.indigo,
+                  backgroundColor: DS.primarySolid,
                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                 ),
               ),
@@ -429,7 +428,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                 ),
                 child: Text(
                   '${_companies.length} Companies Total',
-                  style: GoogleFonts.inter(
+                  style: DS.sans(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: DS.textPrimary,
@@ -542,7 +541,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                 child: Center(
                   child: Text(
                     c.name.isNotEmpty ? c.name[0].toUpperCase() : 'C',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
@@ -560,7 +559,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                         Flexible(
                           child: Text(
                             c.name,
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                               color: DS.textPrimary,
@@ -577,7 +576,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                           ),
                           child: Text(
                             c.code.toUpperCase(),
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
                               color: DS.indigo,
@@ -604,11 +603,10 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                     decoration: BoxDecoration(
                       color: DS.amber.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: DS.amber.withOpacity(0.4)),
                     ),
                     child: Text(
                       c.planTier.toUpperCase(),
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: DS.amber,
@@ -627,7 +625,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
                     ),
                     child: Text(
                       c.isActive ? 'Active' : 'Suspended',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: c.isActive ? DS.emerald : DS.rose,
@@ -703,7 +701,7 @@ class _OwnerCompaniesScreenState extends State<OwnerCompaniesScreen> {
         const SizedBox(width: 6),
         Text(
           value,
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 14,
             fontWeight: FontWeight.w700,
             color: DS.textPrimary,
@@ -798,7 +796,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
                       child: Center(
                         child: Text(
                           c.name.isNotEmpty ? c.name[0].toUpperCase() : 'C',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
@@ -815,7 +813,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
                             children: [
                               Text(
                                 c.name,
-                                style: GoogleFonts.inter(
+                                style: DS.sans(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
                                   color: DS.textPrimary,
@@ -830,7 +828,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
                                 ),
                                 child: Text(
                                   c.code.toUpperCase(),
-                                  style: GoogleFonts.inter(
+                                  style: DS.sans(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     color: DS.indigo,
@@ -846,7 +844,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
                                 ),
                                 child: Text(
                                   c.planTier.toUpperCase(),
-                                  style: GoogleFonts.inter(
+                                  style: DS.sans(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     color: DS.amber,
@@ -978,7 +976,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
               children: [
                 Text(
                   u['username'] ?? '',
-                  style: GoogleFonts.inter(
+                  style: DS.sans(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: DS.textPrimary,
@@ -995,7 +993,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
                   ),
                   child: Text(
                     role,
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 9,
                       fontWeight: FontWeight.w700,
                       color: role == 'ADMIN' ? DS.indigo : DS.cyan,
@@ -1016,7 +1014,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
               ),
               child: Text(
                 isActive ? 'Active' : 'Inactive',
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: isActive ? DS.emerald : DS.rose,
@@ -1055,7 +1053,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
             ),
             title: Text(
               d['dept_name'] ?? '',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: DS.textPrimary,
@@ -1074,7 +1072,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
               ),
               child: Text(
                 '${d['document_count']} docs',
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: DS.violet,
@@ -1128,7 +1126,7 @@ class _CompanyDrillDownDialogState extends State<_CompanyDrillDownDialog>
             ),
             title: Text(
               doc['filename'] ?? '',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: DS.textPrimary,

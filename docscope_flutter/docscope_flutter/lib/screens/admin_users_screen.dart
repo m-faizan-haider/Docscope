@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
 import '../widgets/theme.dart';
@@ -119,7 +118,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text('Cancel', style: GoogleFonts.inter(color: DS.textSecondary)),
+              child: Text('Cancel', style: DS.sans(color: DS.textSecondary)),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -137,7 +136,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                   if (ctx.mounted) {
                     ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
                       content: Text(friendlyErrorMessage(e)),
-                      backgroundColor: DS.rose,
+                      backgroundColor: DS.roseSolid,
                     ));
                   }
                 }
@@ -229,11 +228,11 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: LayoutBuilder(builder: (_, c) {
                 final searchField = TextField(
-                  style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+                  style: DS.sans(fontSize: 13, color: DS.textPrimary),
                   decoration: InputDecoration(
                     isDense: true,
                     hintText: 'Search user by username or ID...',
-                    hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+                    hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
                     prefixIcon: const Icon(Icons.search, size: 16, color: DS.textSecondary),
                     filled: false,
                     border: InputBorder.none,
@@ -356,14 +355,14 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Account for "${u.username}" deactivated'),
-          backgroundColor: DS.amber,
+          backgroundColor: DS.amberSolid,
         ));
       } else {
         await ApiService.activateUser(u.userId);
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Account for "${u.username}" activated'),
-          backgroundColor: DS.emerald,
+          backgroundColor: DS.emeraldSolid,
         ));
       }
       _load();
@@ -371,7 +370,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(friendlyErrorMessage(e)),
-        backgroundColor: DS.rose,
+        backgroundColor: DS.roseSolid,
       ));
     }
   }
@@ -399,7 +398,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                 child: Center(
                   child: Text(
                     u.username.isNotEmpty ? u.username[0].toUpperCase() : 'U',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: isAdmin ? Colors.white : DS.textPrimary,
@@ -416,16 +415,16 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                       children: [
                         Text(
                           u.username,
-                          style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: DS.textPrimary),
+                          style: DS.sans(fontSize: 14, fontWeight: FontWeight.w600, color: DS.textPrimary),
                         ),
                         const SizedBox(width: 8),
-                        Text('#${u.userId}', style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted)),
+                        Text('#${u.userId}', style: DS.sans(fontSize: 11, color: DS.textMuted)),
                       ],
                     ),
                     const SizedBox(height: 3),
                     Text(
                       'Dept: ${u.deptName ?? 'Dept ${u.deptId}'}',
-                      style: GoogleFonts.inter(fontSize: 11, color: DS.cyan),
+                      style: DS.sans(fontSize: 11, color: DS.cyan),
                     ),
                   ],
                 ),
@@ -449,7 +448,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                 ),
                 child: Text(
                   u.isActive ? 'Active User' : 'Deactivated',
-                  style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: u.isActive ? DS.emerald : DS.rose),
+                  style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: u.isActive ? DS.emerald : DS.rose),
                 ),
               ),
               OutlinedButton.icon(
@@ -496,9 +495,9 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(label, style: GoogleFonts.inter(fontSize: 10, color: DS.textSecondary)),
+                Text(label, style: DS.sans(fontSize: 10, color: DS.textSecondary)),
                 const SizedBox(height: 2),
-                Text(value, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+                Text(value, style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
               ],
             ),
           ),
@@ -523,7 +522,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           ),
           child: Text(
             label,
-            style: GoogleFonts.inter(
+            style: DS.sans(
               fontSize: 11,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
               color: isSelected ? Colors.white : DS.textSecondary,
@@ -536,7 +535,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
 
   Widget _headerCell(String label, {int flex = 1}) => Expanded(
     flex: flex,
-    child: Text(label, style: GoogleFonts.inter(
+    child: Text(label, style: DS.sans(
       fontSize: 11, fontWeight: FontWeight.w600,
       color: DS.textSecondary, letterSpacing: 0.5,
     )),
@@ -549,7 +548,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
       padding: const EdgeInsets.symmetric(horizontal: DS.s20, vertical: DS.s14),
       child: Row(children: [
         // ID
-        Expanded(flex: 1, child: Text('#${u.userId}', style: GoogleFonts.inter(
+        Expanded(flex: 1, child: Text('#${u.userId}', style: DS.sans(
           fontSize: 12, fontWeight: FontWeight.w600, color: DS.textMuted,
         ))),
 
@@ -563,7 +562,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             ),
             child: Center(child: Text(
               u.username.isNotEmpty ? u.username[0].toUpperCase() : 'U',
-              style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+              style: DS.sans(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
             )),
           ),
           const SizedBox(width: 12),
@@ -571,12 +570,12 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(u.username, style: GoogleFonts.inter(
+              Text(u.username, style: DS.sans(
                 fontSize: 13, fontWeight: FontWeight.w600, color: DS.textPrimary,
               )),
               Text(
                 isAdmin ? 'Root Superuser' : 'Departmental Analyst',
-                style: GoogleFonts.inter(fontSize: 10, color: DS.textSecondary),
+                style: DS.sans(fontSize: 10, color: DS.textSecondary),
               ),
             ],
           ),
@@ -603,7 +602,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                 const SizedBox(width: 5),
                 Text(
                   isAdmin ? 'ADMIN' : 'EMPLOYEE',
-                  style: GoogleFonts.jetBrainsMono(
+                  style: DS.mono(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     color: isAdmin ? DS.indigo : DS.cyan,
@@ -619,7 +618,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           children: [
             const Icon(Icons.domain_outlined, size: 14, color: DS.textSecondary),
             const SizedBox(width: 6),
-            Text(u.deptName ?? 'Unassigned', style: GoogleFonts.inter(
+            Text(u.deptName ?? 'Unassigned', style: DS.sans(
               fontSize: 12, fontWeight: FontWeight.w500, color: DS.textPrimary,
             )),
           ],
@@ -639,7 +638,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             const SizedBox(width: 6),
             Text(
               u.isActive ? 'Active' : 'Disabled',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 color: u.isActive ? DS.emerald : DS.rose,
@@ -665,7 +664,6 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           decoration: BoxDecoration(
             color: DS.indigo.withOpacity(0.08),
             borderRadius: BorderRadius.circular(DS.r8),
-            border: Border.all(color: DS.indigo.withOpacity(0.2)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -674,7 +672,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               const SizedBox(width: 4),
               Text(
                 'You',
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 11, fontWeight: FontWeight.w600,
                   color: DS.indigo,
                 ),
@@ -693,7 +691,6 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           decoration: BoxDecoration(
             color: DS.violet.withOpacity(0.08),
             borderRadius: BorderRadius.circular(DS.r8),
-            border: Border.all(color: DS.violet.withOpacity(0.2)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -702,7 +699,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               const SizedBox(width: 4),
               Text(
                 'Owner',
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 11, fontWeight: FontWeight.w600,
                   color: DS.violet,
                 ),
@@ -725,7 +722,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         child: Text(
           u.isActive ? 'Deactivate' : 'Activate',
           textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 11, fontWeight: FontWeight.w600,
             color: u.isActive ? DS.rose : DS.emerald,
           ),

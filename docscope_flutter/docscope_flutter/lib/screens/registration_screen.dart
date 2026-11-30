@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import '../services/api_service.dart';
 import '../widgets/theme.dart';
@@ -106,7 +105,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   void _showError(String msg) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(msg), backgroundColor: DS.rose),
+      SnackBar(content: Text(msg), backgroundColor: DS.roseSolid),
     );
   }
 
@@ -124,7 +123,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         ),
         title: Text(
           'Company Registration',
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: DS.textPrimary,
@@ -167,18 +166,18 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 child: const Icon(Icons.shield_rounded, color: Colors.white, size: 32),
               ),
               const SizedBox(width: 12),
-              Text('DocScope', style: GoogleFonts.inter(fontSize: 28, fontWeight: FontWeight.w800, color: Colors.white)),
+              Text('DocScope', style: DS.serif(fontSize: 30, color: DS.textPrimary)),
             ],
           ),
           const SizedBox(height: 16),
           Text(
             'Secure AI Document Intelligence',
-            style: GoogleFonts.inter(fontSize: 18, color: Colors.white70, fontWeight: FontWeight.w500),
+            style: DS.sans(fontSize: 18, color: Colors.white70, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 8),
           Text(
             'Your documents. Your server. Zero data leaks.',
-            style: GoogleFonts.inter(fontSize: 14, color: Colors.white54),
+            style: DS.sans(fontSize: 14, color: Colors.white54),
           ),
           const SizedBox(height: 32),
           Wrap(
@@ -210,7 +209,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         children: [
           const Icon(Icons.check_circle_outline, size: 13, color: DS.emerald),
           const SizedBox(width: 6),
-          Text(label, style: GoogleFonts.inter(fontSize: 12, color: Colors.white70)),
+          Text(label, style: DS.sans(fontSize: 12, color: Colors.white70)),
         ],
       ),
     );
@@ -223,25 +222,25 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       decoration: BoxDecoration(
         color: DS.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF16A34A).withOpacity(0.4)),
+        border: Border.all(color: DS.border),
       ),
       child: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFF16A34A).withOpacity(0.1),
+              color: DS.emerald.withOpacity(0.14),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 56),
+            child: const Icon(Icons.check_circle_rounded, color: DS.emerald, size: 56),
           ),
           const SizedBox(height: 20),
-          Text('Request Submitted!', style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w700, color: DS.textPrimary)),
+          Text('Request Submitted!', style: DS.serif(fontSize: 24, color: DS.textPrimary)),
           const SizedBox(height: 12),
           Text(
             _submitMessage,
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(fontSize: 14, color: DS.textSecondary, height: 1.6),
+            style: DS.sans(fontSize: 14, color: DS.textSecondary, height: 1.6),
           ),
           const SizedBox(height: 24),
           Container(
@@ -249,7 +248,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             decoration: BoxDecoration(color: DS.indigo.withOpacity(0.08), borderRadius: BorderRadius.circular(10)),
             child: Column(
               children: [
-                Text('What happens next?', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: DS.indigo)),
+                Text('What happens next?', style: DS.sans(fontWeight: FontWeight.w600, color: DS.indigo)),
                 const SizedBox(height: 8),
                 _nextStep('1', 'Our team reviews your request (1-3 business days)'),
                 _nextStep('2', 'You receive an approval email with setup instructions'),
@@ -273,7 +272,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             child: Center(child: Text(num, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700))),
           ),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: GoogleFonts.inter(fontSize: 13, color: DS.textSecondary))),
+          Expanded(child: Text(text, style: DS.sans(fontSize: 13, color: DS.textSecondary))),
         ],
       ),
     );
@@ -290,9 +289,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Request Access', style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: DS.textPrimary)),
+            Text('Request Access', style: DS.serif(fontSize: 24, color: DS.textPrimary)),
             const SizedBox(height: 4),
-            Text('Fill in your company details. We\'ll review and respond within 1-3 business days.', style: GoogleFonts.inter(fontSize: 13, color: DS.textSecondary)),
+            Text('Fill in your company details. We\'ll review and respond within 1-3 business days.', style: DS.sans(fontSize: 13, color: DS.textSecondary)),
             const SizedBox(height: 24),
 
             _sectionLabel('Company Information'),
@@ -319,7 +318,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             TextFormField(
               controller: _useCaseCtrl,
               maxLines: 3,
-              style: GoogleFonts.inter(color: DS.textPrimary, fontSize: 14),
+              style: DS.sans(color: DS.textPrimary, fontSize: 14),
               decoration: _inputDecoration('Briefly describe how you plan to use DocScope...', Icons.notes_rounded),
             ),
 
@@ -330,12 +329,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               child: ElevatedButton(
                 onPressed: _loading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: DS.indigo,
+                  backgroundColor: DS.primarySolid,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 child: _loading
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : Text('Submit Registration Request', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+                    : Text('Submit Registration Request', style: DS.sans(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
               ),
             ),
           ],
@@ -347,14 +346,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget _sectionLabel(String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Text(label, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: DS.indigo)),
+      child: Text(label, style: DS.sans(fontSize: 13, fontWeight: FontWeight.w600, color: DS.indigo)),
     );
   }
 
   Widget _buildTextField(TextEditingController ctrl, String label, IconData icon, {bool required = false, bool isEmail = false}) {
     return TextFormField(
       controller: ctrl,
-      style: GoogleFonts.inter(color: DS.textPrimary, fontSize: 14),
+      style: DS.sans(color: DS.textPrimary, fontSize: 14),
       decoration: _inputDecoration(label, icon),
       validator: (v) {
         if (required && (v == null || v.trim().isEmpty)) return '$label is required';
@@ -369,7 +368,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       value: value,
       isExpanded: true,
       dropdownColor: DS.surface,
-      style: GoogleFonts.inter(color: DS.textPrimary, fontSize: 14),
+      style: DS.sans(color: DS.textPrimary, fontSize: 14),
       decoration: _inputDecoration(label, Icons.arrow_drop_down_circle_rounded),
       items: items
           .map((e) => DropdownMenuItem(
@@ -400,7 +399,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 Icon(isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                     color: isSelected ? DS.indigo : DS.textSecondary, size: 20),
                 const SizedBox(width: 10),
-                Expanded(child: Text(m['label']!, style: GoogleFonts.inter(fontSize: 13, color: isSelected ? DS.textPrimary : DS.textSecondary))),
+                Expanded(child: Text(m['label']!, style: DS.sans(fontSize: 13, color: isSelected ? DS.textPrimary : DS.textSecondary))),
               ],
             ),
           ),
@@ -428,7 +427,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 Icon(isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
                     color: isSelected ? DS.violet : DS.textSecondary, size: 18),
                 const SizedBox(width: 10),
-                Expanded(child: Text(p['label']!, style: GoogleFonts.inter(fontSize: 13, color: isSelected ? DS.textPrimary : DS.textSecondary))),
+                Expanded(child: Text(p['label']!, style: DS.sans(fontSize: 13, color: isSelected ? DS.textPrimary : DS.textSecondary))),
               ],
             ),
           ),
@@ -440,7 +439,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   InputDecoration _inputDecoration(String label, IconData icon) {
     return InputDecoration(
       labelText: label,
-      labelStyle: GoogleFonts.inter(color: DS.textSecondary, fontSize: 13),
+      labelStyle: DS.sans(color: DS.textSecondary, fontSize: 13),
       prefixIcon: Icon(icon, color: DS.textSecondary, size: 18),
       filled: true,
       fillColor: DS.bg,
@@ -457,7 +456,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       child: Text(
         '© 2026 DocScope · Built with privacy-first principles\nQuestions? Contact faizan@docscope.app',
         textAlign: TextAlign.center,
-        style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary, height: 1.6),
+        style: DS.sans(fontSize: 11, color: DS.textSecondary, height: 1.6),
       ),
     );
   }

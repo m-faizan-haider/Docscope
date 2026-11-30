@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../widgets/theme.dart';
 
@@ -87,7 +86,7 @@ class _OwnerRequestsScreenState extends State<OwnerRequestsScreen>
   void _showSnack(String msg, {bool error = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, style: GoogleFonts.inter(fontSize: 13)),
+      content: Text(msg, style: DS.sans(fontSize: 13)),
       backgroundColor: error ? DS.rose : DS.emerald,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -130,11 +129,11 @@ class _OwnerRequestsScreenState extends State<OwnerRequestsScreen>
                   children: [
                     Text(
                       '1-Click Client Provisioner',
-                      style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
+                      style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
                     ),
                     Text(
                       'Auto-generates license, credentials & dispatches email',
-                      style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+                      style: DS.sans(fontSize: 11, color: DS.textSecondary),
                     ),
                   ],
                 ),
@@ -191,7 +190,7 @@ class _OwnerRequestsScreenState extends State<OwnerRequestsScreen>
                         value: daysValid,
                         isExpanded: true,
                         dropdownColor: DS.surface,
-                        style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+                        style: DS.sans(fontSize: 13, color: DS.textPrimary),
                         items: const [
                           DropdownMenuItem(value: 365, child: Text('365 Days (1-Year Enterprise)')),
                           DropdownMenuItem(value: 90, child: Text('90 Days (Quarterly Pilot)')),
@@ -228,7 +227,7 @@ class _OwnerRequestsScreenState extends State<OwnerRequestsScreen>
                           Expanded(
                             child: Text(
                               'Send Welcome Email with License Key & Credentials automatically',
-                              style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: sendEmail ? DS.emerald : DS.textSecondary),
+                              style: DS.sans(fontSize: 12, fontWeight: FontWeight.w600, color: sendEmail ? DS.emerald : DS.textSecondary),
                             ),
                           ),
                         ],
@@ -242,17 +241,17 @@ class _OwnerRequestsScreenState extends State<OwnerRequestsScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Cancel', style: GoogleFonts.inter(color: DS.textSecondary)),
+              child: Text('Cancel', style: DS.sans(color: DS.textSecondary)),
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: DS.emerald,
+                backgroundColor: DS.emeraldSolid,
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               icon: const Icon(Icons.bolt_rounded, size: 18),
               onPressed: () => Navigator.pop(ctx, true),
-              label: Text('1-Click Approve & Deliver', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+              label: Text('1-Click Approve & Deliver', style: DS.sans(fontWeight: FontWeight.w700)),
             ),
           ],
         ),
@@ -345,11 +344,11 @@ Master Password: $password
                 children: [
                   Text(
                     'Client Provisioned & Package Ready!',
-                    style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: DS.emerald),
+                    style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: DS.emerald),
                   ),
                   Text(
                     'Enterprise on-premise environment configured for $company',
-                    style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+                    style: DS.sans(fontSize: 11, color: DS.textSecondary),
                   ),
                 ],
               ),
@@ -392,7 +391,7 @@ Master Password: $password
                           (emailDispatched && emailsEnabled)
                               ? 'Automated Welcome Email dispatched to $emailSentTo'
                               : 'Welcome Pack generated! Click below to copy and deliver to $emailSentTo',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: (emailDispatched && emailsEnabled) ? DS.emerald : DS.cyan,
@@ -420,7 +419,7 @@ Master Password: $password
                   decoration: BoxDecoration(
                     color: DS.bg,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: DS.indigo.withOpacity(0.4)),
+                    border: Border.all(color: DS.border),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -431,7 +430,7 @@ Master Password: $password
                           const SizedBox(width: 6),
                           Text(
                             'Sovereign Air-Gapped Key',
-                            style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: DS.indigo),
+                            style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: DS.indigo),
                           ),
                           const Spacer(),
                           IconButton(
@@ -449,7 +448,7 @@ Master Password: $password
                       const SizedBox(height: 4),
                       SelectableText(
                         licenseKey,
-                        style: GoogleFonts.firaCode(fontSize: 11, color: DS.cyan),
+                        style: DS.mono(fontSize: 11, color: DS.cyan),
                         maxLines: 3,
                       ),
                     ],
@@ -468,7 +467,6 @@ Master Password: $password
                   decoration: BoxDecoration(
                     color: DS.amber.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: DS.amber.withOpacity(0.3)),
                   ),
                   child: Row(
                     children: [
@@ -477,7 +475,7 @@ Master Password: $password
                       Expanded(
                         child: Text(
                           'The client does not need to run commands. They extract the ZIP and double-click DocScope-Start.bat.',
-                          style: GoogleFonts.inter(fontSize: 11, color: DS.amber),
+                          style: DS.sans(fontSize: 11, color: DS.amber),
                         ),
                       ),
                     ],
@@ -490,13 +488,13 @@ Master Password: $password
         actions: [
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: DS.indigo,
+              backgroundColor: DS.primarySolid,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             icon: const Icon(Icons.copy_all_rounded, size: 16),
-            label: Text('Copy Full Delivery Pack', style: GoogleFonts.inter(fontWeight: FontWeight.w700, fontSize: 13)),
+            label: Text('Copy Full Delivery Pack', style: DS.sans(fontWeight: FontWeight.w700, fontSize: 13)),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: fullPackText));
               _showSnack('Full Client Welcome Pack copied! Ready to paste into email or WhatsApp.');
@@ -504,12 +502,12 @@ Master Password: $password
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: DS.emerald,
+              backgroundColor: DS.emeraldSolid,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Done', style: GoogleFonts.inter(fontWeight: FontWeight.w700, color: Colors.white)),
+            child: Text('Done', style: DS.sans(fontWeight: FontWeight.w700, color: Colors.white)),
           ),
         ],
       ),
@@ -541,7 +539,7 @@ Master Password: $password
             const SizedBox(width: 12),
             Text(
               'Reject Request',
-              style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
+              style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
             ),
           ],
         ),
@@ -559,10 +557,10 @@ Master Password: $password
               TextField(
                 controller: reasonCtrl,
                 maxLines: 3,
-                style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+                style: DS.sans(fontSize: 13, color: DS.textPrimary),
                 decoration: InputDecoration(
                   hintText: 'e.g. Industry not supported in your region...',
-                  hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+                  hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
                   filled: true,
                   fillColor: DS.bg,
                   border: OutlineInputBorder(
@@ -581,12 +579,12 @@ Master Password: $password
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Cancel', style: GoogleFonts.inter(color: DS.textSecondary)),
+            child: Text('Cancel', style: DS.sans(color: DS.textSecondary)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: DS.rose),
+            style: ElevatedButton.styleFrom(backgroundColor: DS.roseSolid),
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text('Reject', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+            child: Text('Reject', style: DS.sans(fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -641,11 +639,11 @@ Master Password: $password
                 children: [
                   Text(
                     req['company_name'] ?? 'Client Dossier',
-                    style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
+                    style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
                   ),
                   Text(
                     'Reference Quote: #DS-${req['request_id'] ?? 'N/A'}',
-                    style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+                    style: DS.sans(fontSize: 11, color: DS.textSecondary),
                   ),
                 ],
               ),
@@ -655,11 +653,10 @@ Master Password: $password
               decoration: BoxDecoration(
                 color: statusColor.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: statusColor.withOpacity(0.4)),
               ),
               child: Text(
                 status.toUpperCase(),
-                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: statusColor),
+                style: DS.sans(fontSize: 10, fontWeight: FontWeight.w700, color: statusColor),
               ),
             ),
           ],
@@ -709,13 +706,12 @@ Master Password: $password
                   decoration: BoxDecoration(
                     color: DS.indigo.withOpacity(0.08),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: DS.indigo.withOpacity(0.3)),
                   ),
                   child: Text(
                     (req['use_case'] != null && req['use_case'].toString().trim().isNotEmpty)
                         ? req['use_case'].toString()
                         : 'No specific use case noted by applicant.',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 13,
                       height: 1.5,
                       color: DS.textPrimary,
@@ -733,11 +729,10 @@ Master Password: $password
                     decoration: BoxDecoration(
                       color: DS.rose.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: DS.rose.withOpacity(0.3)),
                     ),
                     child: Text(
                       req['rejection_reason'].toString(),
-                      style: GoogleFonts.inter(fontSize: 12, color: DS.rose),
+                      style: DS.sans(fontSize: 12, color: DS.rose),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -747,13 +742,13 @@ Master Password: $password
                   children: [
                     Text(
                       'Requested on: ${_formatDate(req['created_at'])}',
-                      style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted),
+                      style: DS.sans(fontSize: 11, color: DS.textMuted),
                     ),
                     const Spacer(),
                     if (req['reviewed_at'] != null)
                       Text(
                         'Reviewed: ${_formatDate(req['reviewed_at'])}',
-                        style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted),
+                        style: DS.sans(fontSize: 11, color: DS.textMuted),
                       ),
                   ],
                 ),
@@ -764,16 +759,16 @@ Master Password: $password
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Close', style: GoogleFonts.inter(color: DS.textSecondary)),
+            child: Text('Close', style: DS.sans(color: DS.textSecondary)),
           ),
           if (status == 'pending')
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: DS.emerald,
+                backgroundColor: DS.emeraldSolid,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               icon: const Icon(Icons.bolt_rounded, size: 16),
-              label: Text('1-Click Deliver', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+              label: Text('1-Click Deliver', style: DS.sans(fontWeight: FontWeight.w700)),
               onPressed: () {
                 Navigator.pop(ctx);
                 _showApproveDialog(req);
@@ -816,11 +811,11 @@ Master Password: $password
                         children: [
                           Text(
                             'Registration Requests',
-                            style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w800, color: DS.textPrimary),
+                            style: DS.sans(fontSize: 18, fontWeight: FontWeight.w800, color: DS.textPrimary),
                           ),
                           Text(
                             'Review and provision new company onboarding requests',
-                            style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                            style: DS.sans(fontSize: 12, color: DS.textSecondary),
                           ),
                         ],
                       ),
@@ -847,11 +842,11 @@ Master Password: $password
                         children: [
                           Text(
                             'Registration Requests',
-                            style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w800, color: DS.textPrimary),
+                            style: DS.sans(fontSize: 20, fontWeight: FontWeight.w800, color: DS.textPrimary),
                           ),
                           Text(
                             'Review and provision new company onboarding requests',
-                            style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                            style: DS.sans(fontSize: 12, color: DS.textSecondary),
                           ),
                         ],
                       ),
@@ -871,8 +866,8 @@ Master Password: $password
                 ],
                 indicatorColor: DS.indigo,
                 indicatorWeight: 2,
-                labelStyle: GoogleFonts.inter(fontSize: isMobile ? 12 : 13, fontWeight: FontWeight.w600),
-                unselectedLabelStyle: GoogleFonts.inter(fontSize: isMobile ? 12 : 13, fontWeight: FontWeight.w500),
+                labelStyle: DS.sans(fontSize: isMobile ? 12 : 13, fontWeight: FontWeight.w600),
+                unselectedLabelStyle: DS.sans(fontSize: isMobile ? 12 : 13, fontWeight: FontWeight.w500),
                 labelColor: DS.textPrimary,
                 unselectedLabelColor: DS.textSecondary,
               ),
@@ -906,7 +901,7 @@ Master Password: $password
             const SizedBox(height: 12),
             Text(
               'No $status requests',
-              style: GoogleFonts.inter(fontSize: 15, color: DS.textSecondary),
+              style: DS.sans(fontSize: 15, color: DS.textSecondary),
             ),
           ],
         ),
@@ -960,7 +955,7 @@ Master Password: $password
                       ((req['company_name'] as String?) ?? '').trim().isNotEmpty
                           ? (req['company_name'] as String).trim()[0].toUpperCase()
                           : '?',
-                      style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.white),
+                      style: DS.sans(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.white),
                     ),
                   ),
                 ),
@@ -971,11 +966,11 @@ Master Password: $password
                     children: [
                       Text(
                         req['company_name'] ?? '',
-                        style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: DS.textPrimary),
+                        style: DS.sans(fontSize: 15, fontWeight: FontWeight.w700, color: DS.textPrimary),
                       ),
                       Text(
                         '${req['industry'] ?? ''} • ${req['employee_count'] ?? '?'} employees',
-                        style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                        style: DS.sans(fontSize: 12, color: DS.textSecondary),
                       ),
                     ],
                   ),
@@ -986,11 +981,10 @@ Master Password: $password
                   decoration: BoxDecoration(
                     color: statusColor.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: statusColor.withOpacity(0.4)),
                   ),
                   child: Text(
                     status.toUpperCase(),
-                    style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: statusColor),
+                    style: DS.sans(fontSize: 10, fontWeight: FontWeight.w700, color: statusColor),
                   ),
                 ),
               ],
@@ -1032,7 +1026,7 @@ Master Password: $password
                       Expanded(
                         child: Text(
                           '"${req['use_case']}"',
-                          style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary, fontStyle: FontStyle.italic),
+                          style: DS.sans(fontSize: 12, color: DS.textSecondary, fontStyle: FontStyle.italic),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -1062,7 +1056,7 @@ Master Password: $password
                   children: [
                     Text(
                       _formatDate(req['created_at']),
-                      style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted),
+                      style: DS.sans(fontSize: 11, color: DS.textMuted),
                     ),
                     Wrap(
                       spacing: 8,
@@ -1072,12 +1066,12 @@ Master Password: $password
                         TextButton.icon(
                           onPressed: () => _showClientDossierDialog(req),
                           icon: const Icon(Icons.visibility_rounded, size: 15, color: DS.cyan),
-                          label: Text('View Details', style: GoogleFonts.inter(color: DS.cyan, fontWeight: FontWeight.w600, fontSize: 13)),
+                          label: Text('View Details', style: DS.sans(color: DS.cyan, fontWeight: FontWeight.w600, fontSize: 13)),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => _showRejectDialog(req),
                           icon: const Icon(Icons.close_rounded, size: 16, color: DS.rose),
-                          label: Text('Reject', style: GoogleFonts.inter(color: DS.rose, fontWeight: FontWeight.w600)),
+                          label: Text('Reject', style: DS.sans(color: DS.rose, fontWeight: FontWeight.w600)),
                           style: OutlinedButton.styleFrom(
                             side: BorderSide(color: DS.rose.withOpacity(0.4)),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -1087,9 +1081,9 @@ Master Password: $password
                         ElevatedButton.icon(
                           onPressed: () => _showApproveDialog(req),
                           icon: const Icon(Icons.bolt_rounded, size: 16),
-                          label: Text('1-Click Deliver', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+                          label: Text('1-Click Deliver', style: DS.sans(fontWeight: FontWeight.w700)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: DS.emerald,
+                            backgroundColor: DS.emeraldSolid,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -1116,14 +1110,14 @@ Master Password: $password
                     if (status == 'approved' && req['company_id'] != null)
                       Text(
                         'Company ID: #${req['company_id']}',
-                        style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: DS.emerald),
+                        style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: DS.emerald),
                       )
                     else if (status == 'rejected' && (req['rejection_reason'] ?? '').isNotEmpty)
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 460),
                         child: Text(
                           'Reason: ${req['rejection_reason']}',
-                          style: GoogleFonts.inter(fontSize: 11, color: DS.roseText),
+                          style: DS.sans(fontSize: 11, color: DS.roseText),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -1137,11 +1131,11 @@ Master Password: $password
                         TextButton.icon(
                           onPressed: () => _showClientDossierDialog(req),
                           icon: const Icon(Icons.visibility_rounded, size: 14, color: DS.cyan),
-                          label: Text('View Dossier', style: GoogleFonts.inter(color: DS.cyan, fontWeight: FontWeight.w600, fontSize: 12)),
+                          label: Text('View Dossier', style: DS.sans(color: DS.cyan, fontWeight: FontWeight.w600, fontSize: 12)),
                         ),
                         Text(
                           _formatDate(req['reviewed_at'] ?? req['created_at']),
-                          style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted),
+                          style: DS.sans(fontSize: 11, color: DS.textMuted),
                         ),
                       ],
                     ),
@@ -1187,7 +1181,7 @@ Master Password: $password
           Flexible(
             child: Text(
               label,
-              style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+              style: DS.sans(fontSize: 11, color: DS.textSecondary),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -1201,11 +1195,11 @@ Master Password: $password
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         children: [
-          Text('$label: ', style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary)),
+          Text('$label: ', style: DS.sans(fontSize: 12, color: DS.textSecondary)),
           Expanded(
             child: Text(
               '${value ?? ''}',
-              style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: DS.textPrimary),
+              style: DS.sans(fontSize: 12, fontWeight: FontWeight.w600, color: DS.textPrimary),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -1224,11 +1218,11 @@ Master Password: $password
       ),
       child: Row(
         children: [
-          Text('$label: ', style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary)),
+          Text('$label: ', style: DS.sans(fontSize: 12, color: DS.textSecondary)),
           Expanded(
             child: Text(
               value,
-              style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: DS.cyan),
+              style: DS.sans(fontSize: 13, fontWeight: FontWeight.w700, color: DS.cyan),
             ),
           ),
           IconButton(
@@ -1246,16 +1240,16 @@ Master Password: $password
   }
 
   Widget _dialogLabel(String text) {
-    return Text(text, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: DS.textSecondary));
+    return Text(text, style: DS.sans(fontSize: 12, fontWeight: FontWeight.w500, color: DS.textSecondary));
   }
 
   Widget _dialogField(TextEditingController ctrl, String hint) {
     return TextField(
       controller: ctrl,
-      style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary),
+      style: DS.sans(fontSize: 13, color: DS.textPrimary),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+        hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
         filled: true,
         fillColor: DS.bg,
         border: OutlineInputBorder(
@@ -1282,7 +1276,6 @@ Master Password: $password
           decoration: BoxDecoration(
             color: DS.emerald.withOpacity(0.12),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: DS.emerald.withOpacity(0.35)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1298,7 +1291,7 @@ Master Password: $password
               const SizedBox(width: 6),
               Text(
                 'Live Webhook Sync Active',
-                style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: DS.emerald),
+                style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: DS.emerald),
               ),
             ],
           ),
@@ -1307,7 +1300,7 @@ Master Password: $password
         OutlinedButton.icon(
           onPressed: _loadRequests,
           icon: const Icon(Icons.refresh_rounded, size: 16),
-          label: Text('Refresh', style: GoogleFonts.inter(fontSize: 13)),
+          label: Text('Refresh', style: DS.sans(fontSize: 13)),
           style: OutlinedButton.styleFrom(
             foregroundColor: DS.textSecondary,
             side: const BorderSide(color: DS.border),

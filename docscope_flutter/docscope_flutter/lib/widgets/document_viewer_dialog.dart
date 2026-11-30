@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
 import '../services/api_service.dart';
 import 'theme.dart';
@@ -196,7 +195,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                     Flexible(
                       child: Text(
                         filename,
-                        style: GoogleFonts.inter(
+                        style: DS.sans(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
@@ -210,11 +209,10 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                       decoration: BoxDecoration(
                         color: DS.indigo.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: DS.indigo.withOpacity(0.35)),
                       ),
                       child: Text(
                         'ID: ${widget.docId}',
-                        style: GoogleFonts.jetBrainsMono(
+                        style: DS.mono(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
                           color: DS.indigo,
@@ -230,7 +228,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                     const SizedBox(width: 4),
                     Text(
                       deptName,
-                      style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                      style: DS.sans(fontSize: 12, color: DS.textSecondary),
                     ),
                     if (_data != null) ...[
                       const SizedBox(width: 10),
@@ -238,7 +236,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                       const SizedBox(width: 10),
                       Text(
                         '${_data!.chunkCount} total chunks',
-                        style: GoogleFonts.inter(fontSize: 12, color: DS.cyan),
+                        style: DS.sans(fontSize: 12, color: DS.cyan),
                       ),
                     ],
                   ],
@@ -285,7 +283,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
               ),
               labelColor: Colors.white,
               unselectedLabelColor: DS.textSecondary,
-              labelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),
+              labelStyle: DS.sans(fontSize: 12, fontWeight: FontWeight.w600),
               tabs: const [
                 Tab(
                   child: Row(
@@ -327,7 +325,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
               height: 36,
               child: TextField(
                 controller: _searchCtrl,
-                style: GoogleFonts.inter(fontSize: 12, color: Colors.white),
+                style: DS.sans(fontSize: 12, color: Colors.white),
                 onChanged: (val) {
                   setState(() {
                     _searchFilter = val.trim().toLowerCase();
@@ -335,7 +333,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                 },
                 decoration: InputDecoration(
                   hintText: 'Search within document...',
-                  hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                  hintStyle: DS.sans(fontSize: 12, color: DS.textSecondary),
                   prefixIcon: const Icon(Icons.search, size: 16, color: DS.textSecondary),
                   suffixIcon: _searchCtrl.text.isNotEmpty
                       ? IconButton(
@@ -376,7 +374,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Document full text copied to clipboard'),
-                    backgroundColor: DS.indigo,
+                    backgroundColor: DS.primarySolid,
                     duration: Duration(seconds: 2),
                   ),
                 );
@@ -404,7 +402,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
           const SizedBox(height: 16),
           Text(
             'Reconstructing document chunks from vector store...',
-            style: GoogleFonts.inter(fontSize: 13, color: DS.textSecondary),
+            style: DS.sans(fontSize: 13, color: DS.textSecondary),
           ),
         ],
       ),
@@ -422,7 +420,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
             const SizedBox(height: 12),
             Text(
               'Failed to load document',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
@@ -431,14 +429,14 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
             const SizedBox(height: 6),
             Text(
               _error ?? 'An unknown error occurred.',
-              style: GoogleFonts.inter(fontSize: 13, color: DS.textSecondary),
+              style: DS.sans(fontSize: 13, color: DS.textSecondary),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: _loadDocument,
               style: ElevatedButton.styleFrom(
-                backgroundColor: DS.indigo,
+                backgroundColor: DS.primarySolid,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DS.r8)),
               ),
               icon: const Icon(Icons.refresh, size: 16, color: Colors.white),
@@ -473,7 +471,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
       return Center(
         child: Text(
           'No chunks match "$_searchFilter"',
-          style: GoogleFonts.inter(fontSize: 14, color: DS.textSecondary),
+          style: DS.sans(fontSize: 14, color: DS.textSecondary),
         ),
       );
     }
@@ -520,7 +518,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                   ),
                   child: Text(
                     'Chunk #${chunk.chunkIndex + 1}',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
@@ -534,7 +532,6 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                     decoration: BoxDecoration(
                       color: DS.amber.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: DS.amber.withOpacity(0.6)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -543,7 +540,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                         const SizedBox(width: 4),
                         Text(
                           'CITED EVIDENCE IN QUERY ANSWER',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             color: DS.amber,
@@ -557,7 +554,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                 const Spacer(),
                 Text(
                   '${chunk.text.split(RegExp(r'\s+')).length} words',
-                  style: GoogleFonts.jetBrainsMono(fontSize: 11, color: DS.textSecondary),
+                  style: DS.mono(fontSize: 11, color: DS.textSecondary),
                 ),
                 const SizedBox(width: 8),
                 InkWell(
@@ -566,7 +563,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('Chunk #${chunk.chunkIndex + 1} copied'),
-                        backgroundColor: DS.indigo,
+                        backgroundColor: DS.primarySolid,
                         duration: const Duration(seconds: 1),
                       ),
                     );
@@ -582,7 +579,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
             const SizedBox(height: 12),
             SelectableText(
               chunk.text,
-              style: GoogleFonts.jetBrainsMono(
+              style: DS.mono(
                 fontSize: 13,
                 height: 1.6,
                 color: isTarget ? Colors.white : DS.textPrimary,
@@ -608,7 +605,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
           _data!.fullText.isEmpty
               ? 'No textual content available in this document.'
               : _data!.fullText,
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 14,
             height: 1.8,
             color: DS.textPrimary,
@@ -635,7 +632,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
             const SizedBox(height: 16),
             Text(
               'DocScope Local LLM is synthesizing document key takeaways...',
-              style: GoogleFonts.inter(fontSize: 13, color: DS.textSecondary),
+              style: DS.sans(fontSize: 13, color: DS.textSecondary),
             ),
           ],
         ),
@@ -649,12 +646,12 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
           children: [
             const Icon(Icons.error_outline_rounded, color: DS.rose, size: 36),
             const SizedBox(height: 10),
-            Text('Summary generation failed', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+            Text('Summary generation failed', style: DS.sans(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
             const SizedBox(height: 4),
             Text(_summaryError!, style: DS.caption),
             const SizedBox(height: 16),
             ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(backgroundColor: DS.indigo),
+              style: ElevatedButton.styleFrom(backgroundColor: DS.primarySolid),
               onPressed: _generateSummary,
               icon: const Icon(Icons.refresh, size: 16),
               label: const Text('Try Again'),
@@ -674,21 +671,20 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
               decoration: BoxDecoration(
                 color: DS.violet.withOpacity(0.12),
                 shape: BoxShape.circle,
-                border: Border.all(color: DS.violet.withOpacity(0.3)),
               ),
               child: const Icon(Icons.auto_awesome, color: DS.violet, size: 38),
             ),
             const SizedBox(height: 18),
             Text(
               'Instant AI Executive Summary',
-              style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
+              style: DS.sans(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
             ),
             const SizedBox(height: 6),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Text(
                 'Synthesize high-level key takeaways, topics, and classification from vectorized chunks using on-premise Ollama.',
-                style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                style: DS.sans(fontSize: 12, color: DS.textSecondary),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -708,7 +704,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                     const SizedBox(width: 8),
                     Text(
                       'Generate Executive Summary',
-                      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+                      style: DS.sans(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
                     ),
                   ],
                 ),
@@ -732,7 +728,6 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                 decoration: BoxDecoration(
                   color: DS.violet.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: DS.violet.withOpacity(0.4)),
                 ),
                 child: Row(
                   children: [
@@ -740,7 +735,7 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
                     const SizedBox(width: 6),
                     Text(
                       'AI EXECUTIVE BRIEFING',
-                      style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w800, color: DS.violet),
+                      style: DS.sans(fontSize: 10, fontWeight: FontWeight.w800, color: DS.violet),
                     ),
                   ],
                 ),
@@ -759,12 +754,12 @@ class _DocumentViewerDialogState extends State<DocumentViewerDialog>
             decoration: BoxDecoration(
               color: DS.card,
               borderRadius: BorderRadius.circular(DS.r12),
-              border: Border.all(color: DS.violet.withOpacity(0.3)),
+              border: Border.all(color: DS.border),
               boxShadow: DS.cardElevation,
             ),
             child: SelectableText(
               _summaryText!,
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 14,
                 height: 1.7,
                 color: DS.textPrimary,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
 import '../widgets/theme.dart';
@@ -132,7 +131,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
       if (!mounted) return;
       setState(() => _loading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to load session: ${friendlyErrorMessage(e)}'), backgroundColor: DS.rose),
+        SnackBar(content: Text('Failed to load session: ${friendlyErrorMessage(e)}'), backgroundColor: DS.roseSolid),
       );
     }
   }
@@ -147,14 +146,14 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
           borderRadius: BorderRadius.circular(DS.r16),
           side: const BorderSide(color: DS.border),
         ),
-        title: Text('Rename Conversation', style: GoogleFonts.inter(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 16)),
+        title: Text('Rename Conversation', style: DS.sans(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 16)),
         content: TextField(
           controller: titleCtrl,
           autofocus: true,
-          style: GoogleFonts.inter(color: Colors.white),
+          style: DS.sans(color: Colors.white),
           decoration: InputDecoration(
             hintText: 'Enter conversation title...',
-            hintStyle: GoogleFonts.inter(color: DS.textSecondary),
+            hintStyle: DS.sans(color: DS.textSecondary),
             filled: true,
             fillColor: DS.surface,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(DS.r8), borderSide: const BorderSide(color: DS.border)),
@@ -166,7 +165,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
             child: const Text('Cancel', style: TextStyle(color: DS.textSecondary)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: DS.indigo),
+            style: ElevatedButton.styleFrom(backgroundColor: DS.primarySolid),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Save', style: TextStyle(color: Colors.white)),
           ),
@@ -184,7 +183,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
         await _loadSessions(keepActive: true);
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rename failed: ${friendlyErrorMessage(e)}'), backgroundColor: DS.rose));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rename failed: ${friendlyErrorMessage(e)}'), backgroundColor: DS.roseSolid));
         }
       }
     }
@@ -199,15 +198,15 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
           borderRadius: BorderRadius.circular(DS.r16),
           side: const BorderSide(color: DS.border),
         ),
-        title: Text('Delete Conversation?', style: GoogleFonts.inter(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 16)),
-        content: Text('Are you sure you want to delete "${session.title}"? This cannot be undone.', style: GoogleFonts.inter(color: DS.textSecondary, fontSize: 13)),
+        title: Text('Delete Conversation?', style: DS.sans(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 16)),
+        content: Text('Are you sure you want to delete "${session.title}"? This cannot be undone.', style: DS.sans(color: DS.textSecondary, fontSize: 13)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: const Text('Cancel', style: TextStyle(color: DS.textSecondary)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: DS.rose),
+            style: ElevatedButton.styleFrom(backgroundColor: DS.roseSolid),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Delete', style: TextStyle(color: Colors.white)),
           ),
@@ -224,7 +223,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
         await _loadSessions(keepActive: true);
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Delete failed: ${friendlyErrorMessage(e)}'), backgroundColor: DS.rose));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Delete failed: ${friendlyErrorMessage(e)}'), backgroundColor: DS.roseSolid));
         }
       }
     }
@@ -471,7 +470,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                   TextButton.icon(
                     onPressed: () => setState(() => _sidebarOpen = false),
                     icon: const Icon(Icons.arrow_back_rounded, size: 16, color: DS.cyan),
-                    label: Text('Back to Chat', style: GoogleFonts.inter(fontSize: 13, color: DS.cyan, fontWeight: FontWeight.w600)),
+                    label: Text('Back to Chat', style: DS.sans(fontSize: 13, color: DS.cyan, fontWeight: FontWeight.w600)),
                   ),
                 ],
               ),
@@ -498,7 +497,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                     const SizedBox(width: 8),
                     Text(
                       'New Conversation',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -517,7 +516,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
               children: [
                 Text(
                   'PAST SESSIONS',
-                  style: GoogleFonts.inter(
+                  style: DS.sans(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.0,
@@ -534,7 +533,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                 else
                   Text(
                     '${_sessions.length}',
-                    style: GoogleFonts.jetBrainsMono(fontSize: 11, color: DS.textSecondary),
+                    style: DS.mono(fontSize: 11, color: DS.textSecondary),
                   ),
               ],
             ),
@@ -550,7 +549,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                       child: Text(
                         'No previous chats.\nStart typing to create one!',
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary, height: 1.5),
+                        style: DS.sans(fontSize: 12, color: DS.textSecondary, height: 1.5),
                       ),
                     ),
                   )
@@ -582,7 +581,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                             ),
                             title: Text(
                               s.title,
-                              style: GoogleFonts.inter(
+                              style: DS.sans(
                                 fontSize: 12,
                                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
                                 color: isActive ? Colors.white : DS.textPrimary,
@@ -592,7 +591,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                             ),
                             subtitle: Text(
                               '${s.messageCount} msg${s.messageCount == 1 ? '' : 's'}',
-                              style: GoogleFonts.inter(fontSize: 10, color: DS.textSecondary),
+                              style: DS.sans(fontSize: 10, color: DS.textSecondary),
                             ),
                             onTap: () {
                               _selectSession(s.sessionId);
@@ -640,7 +639,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                 Expanded(
                   child: Text(
                     'Multi-Turn Context Active',
-                    style: GoogleFonts.inter(fontSize: 11, color: DS.emerald, fontWeight: FontWeight.w600),
+                    style: DS.sans(fontSize: 11, color: DS.emerald, fontWeight: FontWeight.w600),
                   ),
                 ),
               ],
@@ -696,7 +695,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
               Text(
                 'DocScope AI',
                 style: isMobile
-                    ? GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)
+                    ? DS.sans(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)
                     : DS.heading3,
               ),
               if (_activeSessionId != null && !isMobile) ...[
@@ -707,11 +706,10 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                     decoration: BoxDecoration(
                       color: DS.indigo.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: DS.indigo.withOpacity(0.3)),
                     ),
                     child: Text(
                       _activeSessionTitle,
-                      style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: DS.indigo),
+                      style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: DS.indigo),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -775,12 +773,11 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
       decoration: BoxDecoration(
         color: color.withOpacity(0.08),
         borderRadius: BorderRadius.circular(DS.r8),
-        border: Border.all(color: color.withOpacity(0.2)),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(icon, size: 12, color: color),
         const SizedBox(width: 4),
-        Text(label, style: GoogleFonts.inter(
+        Text(label, style: DS.sans(
           fontSize: 10, fontWeight: FontWeight.w500, color: color,
         )),
       ]),
@@ -817,14 +814,13 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
       decoration: BoxDecoration(
         color: DS.indigo.withOpacity(0.06),
         borderRadius: BorderRadius.circular(DS.r12),
-        border: Border.all(color: DS.indigo.withOpacity(0.15)),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         const Icon(Icons.info_outline, color: DS.indigo, size: 14),
         const SizedBox(width: 8),
         Flexible(child: Text(
           msg.text.replaceAll('**', ''),
-          style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary, height: 1.5),
+          style: DS.sans(fontSize: 12, color: DS.textSecondary, height: 1.5),
           textAlign: TextAlign.center,
         )),
       ]),
@@ -838,16 +834,16 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: const BoxDecoration(
-            color: DS.primarySolid,
+            color: DS.hover,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(DS.r16),
               topRight: Radius.circular(DS.r16),
               bottomLeft: Radius.circular(DS.r16),
-              bottomRight: Radius.circular(4),
+              bottomRight: Radius.circular(DS.r16),
             ),
           ),
-          child: Text(msg.text, style: GoogleFonts.inter(
-            fontSize: 14, color: Colors.white, height: 1.5,
+          child: Text(msg.text, style: DS.sans(
+            fontSize: 15, color: DS.textPrimary, height: 1.55,
           )),
         ),
       ),
@@ -860,7 +856,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
         ),
         child: Center(child: Text(
           (ApiService.username.isNotEmpty ? ApiService.username[0] : 'U').toUpperCase(),
-          style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+          style: DS.sans(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
         )),
       ),
     ]);
@@ -910,7 +906,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
               msg.isStreaming
                   ? (msg.text.isEmpty ? 'Searching document vaults and generating answer...' : '${msg.text} ▌')
                   : msg.text,
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 14, height: 1.7,
                 color: isBlocked || isError
                     ? DS.roseText
@@ -928,7 +924,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                   icon: const Icon(Icons.refresh_rounded, size: 15, color: DS.textPrimary),
                   label: Text(
                     'Retry',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: DS.textPrimary,
@@ -958,7 +954,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                       const SnackBar(
                         content: Text('Copied to clipboard'),
                         duration: Duration(seconds: 1),
-                        backgroundColor: DS.indigo,
+                        backgroundColor: DS.primarySolid,
                       ),
                     );
                   },
@@ -973,7 +969,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       const Icon(Icons.copy_outlined, size: 12, color: DS.textSecondary),
                       const SizedBox(width: 5),
-                      Text('Copy', style: GoogleFonts.inter(
+                      Text('Copy', style: DS.sans(
                         fontSize: 11, color: DS.textSecondary,
                       )),
                     ]),
@@ -1064,7 +1060,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                 const SizedBox(width: 6),
                 Text(
                   'Scope:',
-                  style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: DS.textMuted),
+                  style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: DS.textMuted),
                 ),
                 const SizedBox(width: 8),
                 PopupMenuButton<int?>(
@@ -1093,7 +1089,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                             ApiService.isAdmin
                                 ? 'All Knowledge Vaults (All Departments)'
                                 : 'All ${ApiService.department} Documents',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 12,
                               fontWeight: _selectedDocId == null ? FontWeight.w700 : FontWeight.w400,
                               color: _selectedDocId == null ? Colors.white : DS.textSecondary,
@@ -1122,7 +1118,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                             children: [
                               Text(
                                 doc.filename,
-                                style: GoogleFonts.inter(
+                                style: DS.sans(
                                   fontSize: 12,
                                   fontWeight: _selectedDocId == doc.docId ? FontWeight.w700 : FontWeight.w400,
                                   color: _selectedDocId == doc.docId ? Colors.white : DS.textPrimary,
@@ -1133,7 +1129,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                               if (doc.deptName != null)
                                 Text(
                                   doc.deptName!,
-                                  style: GoogleFonts.inter(fontSize: 10, color: DS.textMuted),
+                                  style: DS.sans(fontSize: 10, color: DS.textMuted),
                                 ),
                             ],
                           ),
@@ -1167,7 +1163,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                             selectedDoc != null
                                 ? selectedDoc.filename
                                 : (ApiService.isAdmin ? 'All Departments' : 'All ${ApiService.department} Docs'),
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: selectedDoc != null ? Colors.white : DS.textPrimary,
@@ -1233,7 +1229,12 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                             : (ApiService.isAdmin
                                 ? 'Ask across all vaults'
                                 : 'Ask your department'),
-                        hintStyle: GoogleFonts.inter(fontSize: 13, color: DS.textMuted),
+                        hintStyle: DS.sans(fontSize: 14, color: DS.textMuted),
+                      ).copyWith(
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        filled: false,
                       ),
                       onSubmitted: (_) => _submit(),
                       maxLines: 1,
@@ -1299,7 +1300,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
       },
       itemBuilder: (_) => prompts.map((p) => PopupMenuItem(
         value: p, height: 40,
-        child: Text(p, style: GoogleFonts.inter(fontSize: 13, color: DS.textPrimary)),
+        child: Text(p, style: DS.sans(fontSize: 13, color: DS.textPrimary)),
       )).toList(),
     );
   }
@@ -1372,14 +1373,13 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
           decoration: BoxDecoration(
             color: DS.cyan.withOpacity(0.06),
             borderRadius: BorderRadius.circular(DS.r8),
-            border: Border.all(color: DS.cyan.withOpacity(0.2)),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.source_outlined, size: 13, color: DS.cyan),
             const SizedBox(width: 6),
             Text(
               '${widget.chunks.length} verifiable source citation${widget.chunks.length == 1 ? '' : 's'}',
-              style: GoogleFonts.inter(fontSize: 12, color: DS.cyan, fontWeight: FontWeight.w600),
+              style: DS.sans(fontSize: 12, color: DS.cyan, fontWeight: FontWeight.w600),
             ),
             const SizedBox(width: 6),
             AnimatedRotation(
@@ -1418,7 +1418,7 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
                           ),
                           child: Text(
                             'Chunk #${chunk.chunkIndex + 1}',
-                            style: GoogleFonts.inter(
+                            style: DS.sans(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
@@ -1432,7 +1432,7 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
                           Flexible(
                             child: Text(
                               chunk.filename!,
-                              style: GoogleFonts.inter(
+                              style: DS.sans(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,
@@ -1451,7 +1451,7 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
                             ),
                             child: Text(
                               chunk.departmentName!,
-                              style: GoogleFonts.inter(fontSize: 10, color: DS.indigo),
+                              style: DS.sans(fontSize: 10, color: DS.indigo),
                             ),
                           ),
                         ],
@@ -1466,7 +1466,6 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
                               decoration: BoxDecoration(
                                 color: DS.amber.withOpacity(0.12),
                                 borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: DS.amber.withOpacity(0.5)),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -1475,7 +1474,7 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
                                   const SizedBox(width: 4),
                                   Text(
                                     'View in Document',
-                                    style: GoogleFonts.inter(
+                                    style: DS.sans(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                       color: DS.amber,
@@ -1490,7 +1489,7 @@ class _SourceChunksExpanderState extends State<_SourceChunksExpander>
                     const SizedBox(height: 8),
                     Text(
                       chunk.text.length > 320 ? '${chunk.text.substring(0, 320)}…' : chunk.text,
-                      style: GoogleFonts.jetBrainsMono(
+                      style: DS.mono(
                         fontSize: 11,
                         color: DS.textSecondary,
                         height: 1.55,

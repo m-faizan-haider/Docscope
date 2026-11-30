@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
@@ -70,7 +69,6 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                     decoration: BoxDecoration(
                       color: DS.emerald.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(DS.r8),
-                      border: Border.all(color: DS.emerald.withOpacity(0.4)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -86,7 +84,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                         const SizedBox(width: 6),
                         Text(
                           'God-Mode Active',
-                          style: GoogleFonts.inter(
+                          style: DS.sans(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: DS.emerald,
@@ -257,7 +255,6 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                   decoration: BoxDecoration(
                     color: color.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(DS.r8),
-                    border: Border.all(color: color.withOpacity(0.35)),
                   ),
                   child: Icon(icon, color: color, size: 20),
                 ),
@@ -270,7 +267,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                   ),
                   child: Text(
                     badgeText,
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 9,
                       fontWeight: FontWeight.w700,
                       color: badgeColor,
@@ -283,7 +280,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
             const SizedBox(height: 16),
             Text(
               value,
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 color: DS.textPrimary,
@@ -294,7 +291,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
             const SizedBox(height: 4),
             Text(
               subtitle,
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 11,
                 color: DS.textSecondary,
               ),
@@ -375,7 +372,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                   children: [
                     Text(
                       'SaaS Subscription Tiers',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: DS.textPrimary,
@@ -409,49 +406,49 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                       PieChartSectionData(
                         value: trial.toDouble(),
                         title: '$trial',
-                        titleStyle: GoogleFonts.inter(
+                        titleStyle: DS.sans(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
                         radius: 26,
-                        color: DS.cyan,
+                        color: DS.infoSolid,
                       ),
                     if (starter > 0)
                       PieChartSectionData(
                         value: starter.toDouble(),
                         title: '$starter',
-                        titleStyle: GoogleFonts.inter(
+                        titleStyle: DS.sans(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
                         radius: 26,
-                        color: DS.indigo,
+                        color: DS.primarySolid,
                       ),
                     if (pro > 0)
                       PieChartSectionData(
                         value: pro.toDouble(),
                         title: '$pro',
-                        titleStyle: GoogleFonts.inter(
+                        titleStyle: DS.sans(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
                         radius: 26,
-                        color: DS.violet,
+                        color: DS.emeraldSolid,
                       ),
                     if (enterprise > 0)
                       PieChartSectionData(
                         value: enterprise.toDouble(),
                         title: '$enterprise',
-                        titleStyle: GoogleFonts.inter(
+                        titleStyle: DS.sans(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
                         radius: 26,
-                        color: DS.amber,
+                        color: DS.amberSolid,
                       ),
                   ],
                 ),
@@ -460,13 +457,13 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildTierLegendRow('Trial (Free)', trial, DS.cyan),
+                  _buildTierLegendRow('Trial (Free)', trial, DS.infoSolid),
                   const SizedBox(height: 8),
-                  _buildTierLegendRow('Starter (\$29/mo)', starter, DS.indigo),
+                  _buildTierLegendRow('Starter (\$29/mo)', starter, DS.primarySolid),
                   const SizedBox(height: 8),
-                  _buildTierLegendRow('Pro (\$99/mo)', pro, DS.violet),
+                  _buildTierLegendRow('Pro (\$99/mo)', pro, DS.emeraldSolid),
                   const SizedBox(height: 8),
-                  _buildTierLegendRow('Enterprise (Custom)', enterprise, DS.amber),
+                  _buildTierLegendRow('Enterprise (Custom)', enterprise, DS.amberSolid),
                 ],
               );
               if (c.maxWidth < 400) {
@@ -510,13 +507,13 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         Expanded(
           child: Text(
             title,
-            style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+            style: DS.sans(fontSize: 11, color: DS.textSecondary),
             overflow: TextOverflow.ellipsis,
           ),
         ),
         Text(
           '$count',
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 12,
             fontWeight: FontWeight.w700,
             color: Colors.white,
@@ -551,7 +548,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                   children: [
                     Text(
                       'Tenant Knowledge Vault Volumes',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: DS.textPrimary,
@@ -600,7 +597,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                         final metric = rodIndex == 0 ? 'Docs: ${c.totalDocuments}' : 'Users: ${c.totalUsers}';
                         return BarTooltipItem(
                           '${c.name}\n$metric',
-                          GoogleFonts.inter(
+                          DS.sans(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: DS.textPrimary,
@@ -626,7 +623,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                         reservedSize: 28,
                         getTitlesWidget: (v, _) => Text(
                           v.toInt().toString(),
-                          style: GoogleFonts.jetBrainsMono(fontSize: 10, color: DS.textMuted),
+                          style: DS.mono(fontSize: 10, color: DS.textMuted),
                         ),
                       ),
                     ),
@@ -648,7 +645,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                                   name,
                                   textAlign: TextAlign.center,
                                   maxLines: 2,
-                                  style: GoogleFonts.inter(
+                                  style: DS.sans(
                                     fontSize: 9.5,
                                     color: DS.textSecondary,
                                     fontWeight: FontWeight.w600,
@@ -705,7 +702,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         const SizedBox(width: 4),
         Text(
           label,
-          style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: DS.textSecondary),
+          style: DS.sans(fontSize: 10, fontWeight: FontWeight.w600, color: DS.textSecondary),
         ),
       ],
     );
@@ -733,7 +730,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                 const SizedBox(width: 10),
                 Text(
                   'Global Platform Security',
-                  style: GoogleFonts.inter(
+                  style: DS.sans(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: DS.textPrimary,
@@ -788,7 +785,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                 Expanded(
                   child: Text(
                     'Registered Tenants',
-                    style: GoogleFonts.inter(
+                    style: DS.sans(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: DS.textPrimary,
@@ -855,7 +852,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
             children: [
               Text(
                 label,
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: DS.textPrimary,
@@ -867,7 +864,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         ),
         Text(
           value,
-          style: GoogleFonts.inter(
+          style: DS.sans(
             fontSize: 20,
             fontWeight: FontWeight.w700,
             color: color,
@@ -895,7 +892,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
             backgroundColor: c.isActive ? DS.indigo.withOpacity(0.2) : DS.rose.withOpacity(0.2),
             child: Text(
               c.name.isNotEmpty ? c.name[0].toUpperCase() : 'C',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: c.isActive ? DS.indigo : DS.rose,
@@ -912,7 +909,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                     Flexible(
                       child: Text(
                         c.name,
-                        style: GoogleFonts.inter(
+                        style: DS.sans(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: DS.textPrimary,
@@ -929,7 +926,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
                       ),
                       child: Text(
                         c.code.toUpperCase(),
-                        style: GoogleFonts.inter(
+                        style: DS.sans(
                           fontSize: 9,
                           fontWeight: FontWeight.w700,
                           color: DS.indigo,
@@ -956,7 +953,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
             ),
             child: Text(
               c.isActive ? 'Active' : 'Suspended',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 color: c.isActive ? DS.emerald : DS.rose,

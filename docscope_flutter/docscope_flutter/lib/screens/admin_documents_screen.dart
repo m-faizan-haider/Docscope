@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:file_picker/file_picker.dart';
 import '../services/api_service.dart';
 import '../models/models.dart';
@@ -47,7 +46,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(res['message'] ?? 'Enterprise Demo Vault seeded!'),
-          backgroundColor: DS.emerald,
+          backgroundColor: DS.emeraldSolid,
           behavior: SnackBarBehavior.floating,
         ));
         _load();
@@ -56,7 +55,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Seeding failed: ${friendlyErrorMessage(e)}'),
-          backgroundColor: DS.rose,
+          backgroundColor: DS.roseSolid,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -83,7 +82,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: DS.emerald,
+                color: DS.emeraldSolid,
                 borderRadius: BorderRadius.circular(DS.r8),
               ),
               child: const Icon(Icons.upload_file, color: Colors.white, size: 16),
@@ -118,7 +117,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text('Cancel', style: GoogleFonts.inter(color: DS.textSecondary)),
+              child: Text('Cancel', style: DS.sans(color: DS.textSecondary)),
             ),
             GestureDetector(
               onTap: () => Navigator.pop(ctx, selectedDept),
@@ -128,7 +127,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   color: DS.primarySolid,
                   borderRadius: BorderRadius.circular(DS.r8),
                 ),
-                child: Text('Select Files', style: GoogleFonts.inter(
+                child: Text('Select Files', style: DS.sans(
                   fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white,
                 )),
               ),
@@ -181,7 +180,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('${single.name} uploaded and vectorized successfully'),
-            backgroundColor: DS.emerald,
+            backgroundColor: DS.emeraldSolid,
             behavior: SnackBarBehavior.floating,
           ));
         }
@@ -224,7 +223,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Upload failed: ${friendlyErrorMessage(e)}'),
-        backgroundColor: DS.rose,
+        backgroundColor: DS.roseSolid,
       ));
     } finally {
       if (mounted) {
@@ -292,7 +291,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('$filename processing timed out — check Documents list'),
-        backgroundColor: DS.amber,
+        backgroundColor: DS.amberSolid,
         behavior: SnackBarBehavior.floating,
       ));
     }
@@ -311,7 +310,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: DS.rose,
+              color: DS.roseSolid,
               borderRadius: BorderRadius.circular(DS.r8),
             ),
             child: const Icon(Icons.delete_forever, color: Colors.white, size: 16),
@@ -327,7 +326,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
             children: [
               Text(
                 'Are you sure you want to delete "${d.filename}"?',
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: DS.textPrimary,
@@ -344,19 +343,19 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Cancel', style: GoogleFonts.inter(color: DS.textSecondary)),
+            child: Text('Cancel', style: DS.sans(color: DS.textSecondary)),
           ),
           GestureDetector(
             onTap: () => Navigator.pop(ctx, true),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               decoration: BoxDecoration(
-                color: DS.rose,
+                color: DS.roseSolid,
                 borderRadius: BorderRadius.circular(DS.r8),
               ),
               child: Text(
                 'Delete',
-                style: GoogleFonts.inter(
+                style: DS.sans(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
@@ -375,14 +374,14 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('"${d.filename}" deleted successfully'),
-        backgroundColor: DS.emerald,
+        backgroundColor: DS.emeraldSolid,
       ));
       _load();
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Delete failed: ${friendlyErrorMessage(e)}'),
-        backgroundColor: DS.rose,
+        backgroundColor: DS.roseSolid,
       ));
     }
   }
@@ -429,12 +428,12 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                     label: _seeding ? 'Seeding...' : 'Seed Demo Vault',
                     icon: Icons.bolt,
                     loading: _seeding,
+                    secondary: true,
                     onTap: _seedDemoVault,
                   ),
                   PrimaryButton(
                     label: _uploading ? (_uploadStatusText ?? 'Uploading...') : 'Upload Documents',
                     icon: Icons.upload_file,
-                    color: DS.emerald,
                     loading: _uploading,
                     onTap: _upload,
                   ),
@@ -460,10 +459,10 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: const BoxDecoration(
-                    color: DS.emerald,
+                    color: DS.card,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.folder_open, color: Colors.white, size: 36),
+                  child: const Icon(Icons.folder_open, color: DS.textMuted, size: 36),
                 ),
                 const SizedBox(height: 20),
                 Text('No Documents Yet', style: DS.heading2),
@@ -478,7 +477,6 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                     PrimaryButton(
                       label: 'Upload First Document',
                       icon: Icons.upload_file,
-                      color: DS.emerald,
                       onTap: _upload,
                     ),
                     GestureDetector(
@@ -486,8 +484,9 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                         decoration: BoxDecoration(
-                          color: DS.primarySolid,
+                          color: DS.card,
                           borderRadius: BorderRadius.circular(DS.r8),
+                          border: Border.all(color: DS.border),
                         ),
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
                           _seeding
@@ -495,11 +494,11 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                                   width: 16, height: 16,
                                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                                 )
-                              : const Icon(Icons.bolt, color: Colors.amberAccent, size: 18),
+                              : const Icon(Icons.bolt, color: DS.textSecondary, size: 18),
                           const SizedBox(width: 8),
                           Text(
                             _seeding ? 'Seeding Demo Vault...' : 'Seed Boardroom Demo Vault',
-                            style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white),
+                            style: DS.sans(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white),
                           ),
                         ]),
                       ),
@@ -554,7 +553,6 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                     decoration: BoxDecoration(
                       color: extColor.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(DS.r8),
-                      border: Border.all(color: extColor.withOpacity(0.25)),
                     ),
                     child: Icon(Icons.description_outlined, color: extColor, size: 16),
                   ),
@@ -562,7 +560,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   Expanded(
                     child: Text(
                       d.filename,
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: DS.textPrimary,
@@ -581,26 +579,25 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                 runSpacing: 4,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text('Dept: ${d.deptName ?? d.deptId}', style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary)),
+                  Text('Dept: ${d.deptName ?? d.deptId}', style: DS.sans(fontSize: 11, color: DS.textSecondary)),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: badgeColor.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: badgeColor.withOpacity(0.4)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(badgeIcon, size: 11, color: badgeColor),
                         const SizedBox(width: 4),
-                        Text(badgeLabel, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: badgeColor)),
+                        Text(badgeLabel, style: DS.sans(fontSize: 10, fontWeight: FontWeight.w600, color: badgeColor)),
                       ],
                     ),
                   ),
                   if (d.chunkCount > 0)
-                    Text('${d.chunkCount} chunks', style: GoogleFonts.inter(fontSize: 11, color: DS.textMuted)),
-                  Text(_formatDate(d.uploadedAt), style: GoogleFonts.inter(fontSize: 10, color: DS.textMuted)),
+                    Text('${d.chunkCount} chunks', style: DS.sans(fontSize: 11, color: DS.textMuted)),
+                  Text(_formatDate(d.uploadedAt), style: DS.sans(fontSize: 10, color: DS.textMuted)),
                 ],
               ),
               const SizedBox(height: 10),
@@ -610,7 +607,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _openExecutiveBriefing(d),
                       icon: const Icon(Icons.bolt_rounded, size: 14, color: DS.emerald),
-                      label: Text('AI Brief', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: DS.emerald)),
+                      label: Text('AI Brief', style: DS.sans(fontSize: 12, fontWeight: FontWeight.w700, color: DS.emerald)),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: DS.emerald.withOpacity(0.4)),
                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -658,22 +655,21 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: extColor.withOpacity(0.1),
+                color: DS.surface,
                 borderRadius: BorderRadius.circular(DS.r8),
-                border: Border.all(color: extColor.withOpacity(0.25)),
               ),
-              child: Icon(Icons.description_outlined, color: extColor, size: 18),
+              child: const Icon(Icons.description_outlined, color: DS.textSecondary, size: 18),
             ),
             const SizedBox(width: DS.s12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(d.filename, style: GoogleFonts.inter(
-                fontSize: 13, fontWeight: FontWeight.w500, color: DS.textPrimary,
+              Text(d.filename, style: DS.sans(
+                fontSize: 14, fontWeight: FontWeight.w500, color: DS.textPrimary,
               ), overflow: TextOverflow.ellipsis),
-              const SizedBox(height: 3),
+              const SizedBox(height: 6),
               Row(children: [
                 StatusChip(label: ext, color: extColor),
                 const SizedBox(width: 8),
-                Text('Dept: ${d.deptName ?? d.deptId}', style: GoogleFonts.inter(
+                Text('Dept: ${d.deptName ?? d.deptId}', style: DS.sans(
                   fontSize: 11, color: DS.textSecondary,
                 )),
                 const SizedBox(width: 8),
@@ -690,14 +686,13 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                     decoration: BoxDecoration(
                       color: badgeColor.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: badgeColor.withOpacity(0.4)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(badgeIcon, size: 11, color: badgeColor),
                         const SizedBox(width: 4),
-                        Text(badgeLabel, style: GoogleFonts.inter(
+                        Text(badgeLabel, style: DS.sans(
                           fontSize: 10, fontWeight: FontWeight.w600, color: badgeColor,
                         )),
                       ],
@@ -709,14 +704,14 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
               if (d.chunkCount > 0)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Text('${d.chunkCount} chunks', style: GoogleFonts.inter(
+                  child: Text('${d.chunkCount} chunks', style: DS.sans(
                     fontSize: 10, color: DS.textMuted,
                   )),
                 ),
               if (d.errorMessage != null && d.errorMessage!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Text('Error: ${d.errorMessage}', style: GoogleFonts.inter(
+                  child: Text('Error: ${d.errorMessage}', style: DS.sans(
                     fontSize: 10, color: DS.rose,
                   ), overflow: TextOverflow.ellipsis),
                 ),
@@ -724,7 +719,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
             const SizedBox(width: DS.s8),
             Text(
               _formatDate(d.uploadedAt),
-              style: GoogleFonts.inter(fontSize: 10, color: DS.textMuted),
+              style: DS.sans(fontSize: 10, color: DS.textMuted),
               textAlign: TextAlign.right,
             ),
             const SizedBox(width: DS.s12),
@@ -739,7 +734,6 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   decoration: BoxDecoration(
                     color: DS.emerald.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(DS.r8),
-                    border: Border.all(color: DS.emerald.withOpacity(0.35)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -748,7 +742,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                       const SizedBox(width: 4),
                       Text(
                         'AI Brief',
-                        style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: DS.emerald),
+                        style: DS.sans(fontSize: 11, fontWeight: FontWeight.w700, color: DS.emerald),
                       ),
                     ],
                   ),
@@ -767,7 +761,6 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   decoration: BoxDecoration(
                     color: DS.indigo.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(DS.r8),
-                    border: Border.all(color: DS.indigo.withOpacity(0.25)),
                   ),
                   child: const Icon(
                     Icons.visibility_outlined,
@@ -789,7 +782,6 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   decoration: BoxDecoration(
                     color: DS.rose.withOpacity(0.08),
                     borderRadius: BorderRadius.circular(DS.r8),
-                    border: Border.all(color: DS.rose.withOpacity(0.2)),
                   ),
                   child: const Icon(
                     Icons.delete_outline_rounded,
@@ -811,10 +803,9 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: DS.indigo.withOpacity(0.08),
+        color: DS.card,
         borderRadius: BorderRadius.circular(DS.r12),
-        border: Border.all(color: DS.indigo.withOpacity(0.35)),
-        boxShadow: DS.cardElevation,
+        border: Border.all(color: DS.border),
       ),
       child: Row(
         children: [
@@ -839,7 +830,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   children: [
                     Text(
                       'Asynchronous Ingestion Pipeline Active',
-                      style: GoogleFonts.inter(
+                      style: DS.sans(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -850,11 +841,10 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                       decoration: BoxDecoration(
                         color: DS.indigo.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: DS.indigo.withOpacity(0.4)),
                       ),
                       child: Text(
                         'Celery + ChromaDB',
-                        style: GoogleFonts.jetBrainsMono(
+                        style: DS.mono(
                           fontSize: 9,
                           fontWeight: FontWeight.w600,
                           color: DS.cyan,
@@ -869,7 +859,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                       (processingCount > 0
                           ? '$processingCount document(s) currently being parsed, chunked, and vectorized.'
                           : 'Processing upload in background...'),
-                  style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+                  style: DS.sans(fontSize: 11, color: DS.textSecondary),
                 ),
               ],
             ),
@@ -962,11 +952,11 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
               children: [
                 Text(
                   'AI Executive Briefing & Risk Radar',
-                  style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
+                  style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: DS.textPrimary),
                 ),
                 Text(
                   '${widget.doc.filename} • ${widget.doc.deptName}',
-                  style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+                  style: DS.sans(fontSize: 11, color: DS.textSecondary),
                 ),
               ],
             ),
@@ -1007,7 +997,7 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
                           decoration: BoxDecoration(
                             color: DS.bg,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: confColor.withOpacity(0.4)),
+                            border: Border.all(color: DS.border),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1018,7 +1008,7 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
                                   const SizedBox(width: 6),
                                   Text(
                                     'SENTINEL RISK RADAR',
-                                    style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: confColor),
+                                    style: DS.sans(fontSize: 11, fontWeight: FontWeight.w700, color: confColor),
                                   ),
                                   const Spacer(),
                                   Container(
@@ -1029,7 +1019,7 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
                                     ),
                                     child: Text(
                                       '$confLevel ($riskScore/100)',
-                                      style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: confColor),
+                                      style: DS.sans(fontSize: 10, fontWeight: FontWeight.w700, color: confColor),
                                     ),
                                   ),
                                 ],
@@ -1047,7 +1037,7 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
                                   ),
                                   child: Text(
                                     e,
-                                    style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary),
+                                    style: DS.sans(fontSize: 11, color: DS.textSecondary),
                                   ),
                                 )).toList(),
                               ),
@@ -1059,7 +1049,7 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
                         // Executive Summary Box
                         Text(
                           'Executive Takeaways',
-                          style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: DS.textPrimary),
+                          style: DS.sans(fontSize: 13, fontWeight: FontWeight.w600, color: DS.textPrimary),
                         ),
                         const SizedBox(height: 8),
                         Container(
@@ -1072,7 +1062,7 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
                           ),
                           child: SelectableText(
                             summaryText,
-                            style: GoogleFonts.inter(fontSize: 13, height: 1.5, color: DS.textPrimary),
+                            style: DS.sans(fontSize: 13, height: 1.5, color: DS.textPrimary),
                           ),
                         ),
                       ],
@@ -1083,18 +1073,18 @@ class _ExecutiveBriefingDialogState extends State<_ExecutiveBriefingDialog> {
         if (_briefing != null)
           TextButton.icon(
             icon: const Icon(Icons.copy_rounded, size: 15, color: DS.cyan),
-            label: Text('Copy Briefing', style: GoogleFonts.inter(color: DS.cyan, fontWeight: FontWeight.w600)),
+            label: Text('Copy Briefing', style: DS.sans(color: DS.cyan, fontWeight: FontWeight.w600)),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: summaryText));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Executive briefing copied to clipboard!'), backgroundColor: DS.emerald),
+                const SnackBar(content: Text('Executive briefing copied to clipboard!'), backgroundColor: DS.emeraldSolid),
               );
             },
           ),
         ElevatedButton(
-          style: ElevatedButton.styleFrom(backgroundColor: DS.indigo),
+          style: ElevatedButton.styleFrom(backgroundColor: DS.primarySolid),
           onPressed: () => Navigator.pop(context),
-          child: Text('Done', style: GoogleFonts.inter(fontWeight: FontWeight.w700, color: Colors.white)),
+          child: Text('Done', style: DS.sans(fontWeight: FontWeight.w700, color: Colors.white)),
         ),
       ],
     );

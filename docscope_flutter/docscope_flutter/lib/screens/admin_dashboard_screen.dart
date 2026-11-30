@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import '../services/api_service.dart';
@@ -170,7 +169,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           crossAxisCount: cols,
           crossAxisSpacing: DS.s16,
           mainAxisSpacing: DS.s16,
-          mainAxisExtent: 210,
+          mainAxisExtent: 132,
         ),
         itemCount: cards.length,
         itemBuilder: (_, i) {
@@ -238,28 +237,28 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                   sections: [
                     if (safe > 0) PieChartSectionData(
                       value: safe.toDouble(),
-                      color: DS.emerald,
+                      color: DS.emeraldSolid,
                       title: '${pcts[0]}%',
                       radius: 56,
-                      titleStyle: GoogleFonts.inter(
+                      titleStyle: DS.sans(
                         fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white,
                       ),
                     ),
                     if (blocked > 0) PieChartSectionData(
                       value: blocked.toDouble(),
-                      color: DS.rose,
+                      color: DS.roseSolid,
                       title: '${pcts[1]}%',
                       radius: 56,
-                      titleStyle: GoogleFonts.inter(
+                      titleStyle: DS.sans(
                         fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white,
                       ),
                     ),
                     if (flagged > 0) PieChartSectionData(
                       value: flagged.toDouble(),
-                      color: DS.amber,
+                      color: DS.amberSolid,
                       title: '${pcts[2]}%',
                       radius: 56,
-                      titleStyle: GoogleFonts.inter(
+                      titleStyle: DS.sans(
                         fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white,
                       ),
                     ),
@@ -287,7 +286,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
       s.activeAlerts.toDouble(),
     ];
     final labels = ['Docs', 'Users', 'Queries', 'Blocked', 'Flagged', 'Alerts'];
-    final colors = [DS.cyan, DS.primary, DS.emerald, DS.rose, DS.amber, DS.secondary];
+    final colors = [DS.secondary, DS.secondary, DS.secondary, DS.rose, DS.amber, DS.rose];
 
     return SurfaceCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -295,7 +294,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: DS.emerald,
+              color: DS.emeraldSolid,
               borderRadius: BorderRadius.circular(DS.r8),
             ),
             child: const Icon(Icons.bar_chart_rounded, color: Colors.white, size: 16),
@@ -328,7 +327,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                   if (i < 0 || i >= labels.length) return const SizedBox();
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: Text(labels[i], style: GoogleFonts.inter(
+                    child: Text(labels[i], style: DS.sans(
                       fontSize: 10, color: DS.textSecondary,
                     )),
                   );
@@ -368,7 +367,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
             decoration: BoxDecoration(
               color: healthColor.withOpacity(0.15),
               borderRadius: BorderRadius.circular(DS.r8),
-              border: Border.all(color: healthColor.withOpacity(0.3)),
             ),
             child: Icon(Icons.health_and_safety_outlined, color: healthColor, size: 16),
           ),
@@ -392,10 +390,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                 ),
               ),
               Column(mainAxisSize: MainAxisSize.min, children: [
-                Text('$healthScore', style: GoogleFonts.inter(
+                Text('$healthScore', style: DS.sans(
                   fontSize: 22, fontWeight: FontWeight.w800, color: healthColor,
                 )),
-                Text('/ 100', style: GoogleFonts.inter(fontSize: 10, color: DS.textSecondary)),
+                Text('/ 100', style: DS.sans(fontSize: 10, color: DS.textSecondary)),
               ]),
             ]),
           ),
@@ -460,10 +458,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
         ),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(name, style: GoogleFonts.inter(
+          Text(name, style: DS.sans(
             fontSize: 13, fontWeight: FontWeight.w500, color: DS.textPrimary,
           )),
-          Text(detail, style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary)),
+          Text(detail, style: DS.sans(fontSize: 11, color: DS.textSecondary)),
         ])),
         Container(
           width: 7, height: 7,
@@ -481,7 +479,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(children: [
         Expanded(child: Text(label, style: DS.caption)),
-        Text(value, style: GoogleFonts.inter(
+        Text(value, style: DS.sans(
           fontSize: 13, fontWeight: FontWeight.w700, color: color,
         )),
       ]),
@@ -505,7 +503,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(DS.r24),
-        border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Container(
@@ -513,7 +510,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
-        Text(label, style: GoogleFonts.inter(
+        Text(label, style: DS.sans(
           fontSize: 11, fontWeight: FontWeight.w600, color: color,
         )),
       ]),
@@ -541,7 +538,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
         GridView.count(
           crossAxisCount: cols, shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: DS.s16, mainAxisSpacing: DS.s16, childAspectRatio: 1.9,
+          crossAxisSpacing: DS.s16, mainAxisSpacing: DS.s16, childAspectRatio: 2.6,
           children: List.generate(6, (_) => const ShimmerBox(height: double.infinity)),
         ),
         const SizedBox(height: DS.s24),
@@ -574,7 +571,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         icon: const Icon(Icons.key_rounded, size: 14),
-        label: Text('Renew Key', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700)),
+        label: Text('Renew Key', style: DS.sans(fontSize: 11, fontWeight: FontWeight.w700)),
         onPressed: _showLicenseDialog,
       );
       return Container(
@@ -582,7 +579,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
         decoration: BoxDecoration(
           color: color.withOpacity(0.08),
           borderRadius: BorderRadius.circular(DS.r12),
-          border: Border.all(color: color.withOpacity(0.4)),
         ),
         child: isNarrow
             ? Column(
@@ -592,11 +588,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                     Icon(isExpired ? Icons.lock_clock_rounded : Icons.hourglass_bottom_rounded, color: color, size: 20),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(headerText, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+                      child: Text(headerText, style: DS.sans(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
                     ),
                   ]),
                   const SizedBox(height: 6),
-                  Text(subText, style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary)),
+                  Text(subText, style: DS.sans(fontSize: 11, color: DS.textSecondary)),
                   const SizedBox(height: 10),
                   btn,
                 ],
@@ -609,8 +605,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(headerText, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
-                        Text(subText, style: GoogleFonts.inter(fontSize: 11, color: DS.textSecondary)),
+                        Text(headerText, style: DS.sans(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+                        Text(subText, style: DS.sans(fontSize: 11, color: DS.textSecondary)),
                       ],
                     ),
                   ),
@@ -632,7 +628,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
         decoration: BoxDecoration(
           color: DS.indigo.withOpacity(0.12),
           borderRadius: BorderRadius.circular(DS.r8),
-          border: Border.all(color: DS.indigo.withOpacity(0.4)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -641,7 +636,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
             const SizedBox(width: 6),
             Text(
               'License & Quotas',
-              style: GoogleFonts.inter(
+              style: DS.sans(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
@@ -778,11 +773,11 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                       children: [
                         Text(
                           'Commercial License Portal',
-                          style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
+                          style: DS.sans(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
                         ),
                         Text(
                           'Air-Gapped Cryptographic License Management',
-                          style: GoogleFonts.inter(fontSize: 12, color: DS.textSecondary),
+                          style: DS.sans(fontSize: 12, color: DS.textSecondary),
                         ),
                       ],
                     ),
@@ -810,10 +805,10 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Company', style: GoogleFonts.inter(fontSize: 12, color: DS.textMuted)),
+                          Text('Company', style: DS.sans(fontSize: 12, color: DS.textMuted)),
                           Text(
                             _licInfo!['company_name'] ?? 'Your Company',
-                            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
+                            style: DS.sans(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
                           ),
                         ],
                       ),
@@ -821,17 +816,16 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('License Tier', style: GoogleFonts.inter(fontSize: 12, color: DS.textMuted)),
+                          Text('License Tier', style: DS.sans(fontSize: 12, color: DS.textMuted)),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: DS.emerald.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(4),
-                              border: Border.all(color: DS.emerald.withOpacity(0.4)),
                             ),
                             child: Text(
                               (_licInfo!['tier'] ?? 'Trial').toString().toUpperCase(),
-                              style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: DS.emerald),
+                              style: DS.sans(fontSize: 11, fontWeight: FontWeight.w700, color: DS.emerald),
                             ),
                           ),
                         ],
@@ -840,10 +834,10 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Documents Indexed', style: GoogleFonts.inter(fontSize: 12, color: DS.textMuted)),
+                          Text('Documents Indexed', style: DS.sans(fontSize: 12, color: DS.textMuted)),
                           Text(
                             '${_licInfo!['current_docs'] ?? 0} / ${_licInfo!['max_docs'] ?? 50}',
-                            style: GoogleFonts.inter(fontSize: 12, color: DS.textPrimary),
+                            style: DS.sans(fontSize: 12, color: DS.textPrimary),
                           ),
                         ],
                       ),
@@ -851,10 +845,10 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('User Accounts', style: GoogleFonts.inter(fontSize: 12, color: DS.textMuted)),
+                          Text('User Accounts', style: DS.sans(fontSize: 12, color: DS.textMuted)),
                           Text(
                             '${_licInfo!['current_users'] ?? 0} / ${_licInfo!['max_users'] ?? 5}',
-                            style: GoogleFonts.inter(fontSize: 12, color: DS.textPrimary),
+                            style: DS.sans(fontSize: 12, color: DS.textPrimary),
                           ),
                         ],
                       ),
@@ -864,15 +858,15 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                 const SizedBox(height: 18),
                 Text(
                   'Activate / Upgrade License Key',
-                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
+                  style: DS.sans(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: _keyCtrl,
-                  style: GoogleFonts.jetBrainsMono(fontSize: 12, color: Colors.white),
+                  style: DS.mono(fontSize: 12, color: Colors.white),
                   decoration: InputDecoration(
                     hintText: 'Paste DOCSCOPE-... license key',
-                    hintStyle: GoogleFonts.inter(fontSize: 12, color: DS.textMuted),
+                    hintStyle: DS.sans(fontSize: 12, color: DS.textMuted),
                     filled: true,
                     fillColor: DS.surface,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -888,25 +882,25 @@ class _LicenseDialogState extends State<_LicenseDialog> {
                 ),
                 if (_error != null) ...[
                   const SizedBox(height: 8),
-                  Text(_error!, style: GoogleFonts.inter(fontSize: 12, color: DS.rose)),
+                  Text(_error!, style: DS.sans(fontSize: 12, color: DS.rose)),
                 ],
                 if (_success != null) ...[
                   const SizedBox(height: 8),
-                  Text(_success!, style: GoogleFonts.inter(fontSize: 12, color: DS.emerald)),
+                  Text(_success!, style: DS.sans(fontSize: 12, color: DS.emerald)),
                 ],
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: DS.indigo,
+                      backgroundColor: DS.primarySolid,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DS.r8)),
                     ),
                     onPressed: _activating ? null : _activate,
                     child: _activating
                         ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : Text('Activate License Key', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: Colors.white)),
+                        : Text('Activate License Key', style: DS.sans(fontWeight: FontWeight.w600, color: Colors.white)),
                   ),
                 ),
               ],
