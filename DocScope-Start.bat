@@ -74,6 +74,21 @@ if %ERRORLEVEL% NEQ 0 (
 
 start "" "http://localhost:3000"
 
+REM Optional: if an Android phone is connected via USB, forward API/Web ports
+set "ADB_EXE="
+if exist "E:\downloads\Android\Sdk\platform-tools\adb.exe" set "ADB_EXE=E:\downloads\Android\Sdk\platform-tools\adb.exe"
+if not defined ADB_EXE if exist "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" set "ADB_EXE=%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"
+if not defined ADB_EXE (
+    where adb >nul 2>&1 && set "ADB_EXE=adb"
+)
+if defined ADB_EXE (
+    "%ADB_EXE%" get-state 2>nul | findstr /i "device" >nul && (
+        "%ADB_EXE%" reverse tcp:8080 tcp:8080 >nul 2>&1
+        "%ADB_EXE%" reverse tcp:3000 tcp:3000 >nul 2>&1
+        echo [OK] Android phone USB tunnel active ^(http://localhost:8080^).
+    )
+)
+
 echo.
 echo ===================================================================
 echo   SUCCESS! DocScope is now running securely.

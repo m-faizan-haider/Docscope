@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import '../widgets/change_password_dialog.dart';
 import '../widgets/theme.dart';
 import 'admin_dashboard_screen.dart';
 import 'admin_users_screen.dart';
@@ -329,6 +330,9 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
               ? Column(children: [
                   const SizedBox(height: 8),
                   _sidebarFooterItem(Icons.help_outline, 'Documentation', () {}),
+                  _sidebarFooterItem(Icons.lock_reset, 'Change Password', () {
+                    showChangePasswordDialog(context);
+                  }),
                   _sidebarFooterItem(Icons.logout, 'Sign Out', () async {
                     await ApiService.logout();
                     widget.onLogout();
@@ -336,6 +340,9 @@ class _AdminShellState extends State<AdminShell> with SingleTickerProviderStateM
                   const SizedBox(height: 8),
                 ])
               : Column(children: [
+                  _iconButton(Icons.lock_reset, DS.textSecondary, () {
+                    showChangePasswordDialog(context);
+                  }),
                   _iconButton(Icons.logout, DS.rose, () async {
                     await ApiService.logout();
                     widget.onLogout();

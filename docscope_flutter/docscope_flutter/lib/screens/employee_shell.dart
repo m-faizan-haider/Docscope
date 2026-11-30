@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import '../widgets/change_password_dialog.dart';
 import '../widgets/theme.dart';
 import 'query_screen.dart';
 import 'history_screen.dart';
@@ -275,38 +276,62 @@ class _EmployeeShellState extends State<EmployeeShell>
 
             const Spacer(),
 
-            // Logout
+            // Change Password + Logout
             Container(
               decoration: const BoxDecoration(
                 border: Border(top: BorderSide(color: DS.border)),
               ),
               child: isWide
-                  ? InkWell(
-                      onTap: () async {
-                        await ApiService.logout();
-                        widget.onLogout();
-                      },
-                      borderRadius: BorderRadius.circular(DS.r12),
-                      child: Container(
-                        margin: const EdgeInsets.all(10),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        child: Row(children: [
-                          const Icon(Icons.logout, size: 16, color: DS.rose),
-                          const SizedBox(width: 10),
-                          Text('Sign Out', style: DS.sans(fontSize: 13, color: DS.rose)),
-                        ]),
+                  ? Column(children: [
+                      InkWell(
+                        onTap: () => showChangePasswordDialog(context),
+                        borderRadius: BorderRadius.circular(DS.r12),
+                        child: Container(
+                          margin: const EdgeInsets.fromLTRB(10, 10, 10, 2),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          child: Row(children: [
+                            const Icon(Icons.lock_reset, size: 16, color: DS.textSecondary),
+                            const SizedBox(width: 10),
+                            Text('Change Password', style: DS.sans(fontSize: 13, color: DS.textSecondary)),
+                          ]),
+                        ),
                       ),
-                    )
-                  : InkWell(
-                      onTap: () async {
-                        await ApiService.logout();
-                        widget.onLogout();
-                      },
-                      child: SizedBox(
-                        height: 52, width: double.infinity,
-                        child: const Icon(Icons.logout, size: 18, color: DS.rose),
+                      InkWell(
+                        onTap: () async {
+                          await ApiService.logout();
+                          widget.onLogout();
+                        },
+                        borderRadius: BorderRadius.circular(DS.r12),
+                        child: Container(
+                          margin: const EdgeInsets.fromLTRB(10, 2, 10, 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          child: Row(children: [
+                            const Icon(Icons.logout, size: 16, color: DS.rose),
+                            const SizedBox(width: 10),
+                            Text('Sign Out', style: DS.sans(fontSize: 13, color: DS.rose)),
+                          ]),
+                        ),
                       ),
-                    ),
+                    ])
+                  : Column(children: [
+                      InkWell(
+                        onTap: () => showChangePasswordDialog(context),
+                        child: const SizedBox(
+                          height: 44, width: double.infinity,
+                          child: Icon(Icons.lock_reset, size: 18, color: DS.textSecondary),
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () async {
+                          await ApiService.logout();
+                          widget.onLogout();
+                        },
+                        child: const SizedBox(
+                          height: 48, width: double.infinity,
+                          child: Icon(Icons.logout, size: 18, color: DS.rose),
+                        ),
+                      ),
+                    ]),
             ),
             const SizedBox(height: 8),
           ]),

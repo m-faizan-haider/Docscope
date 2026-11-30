@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import '../widgets/change_password_dialog.dart';
 import '../widgets/theme.dart';
 import 'owner_dashboard_screen.dart';
 import 'owner_companies_screen.dart';
@@ -407,42 +408,74 @@ class _OwnerShellState extends State<OwnerShell> with SingleTickerProviderStateM
             ),
           ),
 
-          // Sign Out button
+          // Change Password + Sign Out buttons
           Container(
             padding: const EdgeInsets.all(12),
             decoration: const BoxDecoration(
               border: Border(top: BorderSide(color: DS.border)),
             ),
-            child: InkWell(
-              onTap: () async {
-                await ApiService.logout();
-                widget.onLogout();
-              },
-              borderRadius: BorderRadius.circular(DS.r10),
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: wide ? 14 : 0,
-                  vertical: 12,
-                ),
-                child: wide
-                    ? Row(
-                        children: [
-                          const Icon(Icons.logout_rounded, color: DS.rose, size: 20),
-                          const SizedBox(width: 12),
-                          Text(
-                            'Sign Out',
-                            style: DS.sans(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: DS.rose,
-                            ),
+            child: Column(
+              children: [
+                InkWell(
+                  onTap: () => showChangePasswordDialog(context),
+                  borderRadius: BorderRadius.circular(DS.r10),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: wide ? 14 : 0,
+                      vertical: 10,
+                    ),
+                    child: wide
+                        ? Row(
+                            children: [
+                              const Icon(Icons.lock_reset_rounded, color: DS.textSecondary, size: 20),
+                              const SizedBox(width: 12),
+                              Text(
+                                'Change Password',
+                                style: DS.sans(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: DS.textSecondary,
+                                ),
+                              ),
+                            ],
+                          )
+                        : const Center(
+                            child: Icon(Icons.lock_reset_rounded, color: DS.textSecondary, size: 22),
                           ),
-                        ],
-                      )
-                    : const Center(
-                        child: Icon(Icons.logout_rounded, color: DS.rose, size: 22),
-                      ),
-              ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () async {
+                    await ApiService.logout();
+                    widget.onLogout();
+                  },
+                  borderRadius: BorderRadius.circular(DS.r10),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: wide ? 14 : 0,
+                      vertical: 12,
+                    ),
+                    child: wide
+                        ? Row(
+                            children: [
+                              const Icon(Icons.logout_rounded, color: DS.rose, size: 20),
+                              const SizedBox(width: 12),
+                              Text(
+                                'Sign Out',
+                                style: DS.sans(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: DS.rose,
+                                ),
+                              ),
+                            ],
+                          )
+                        : const Center(
+                            child: Icon(Icons.logout_rounded, color: DS.rose, size: 22),
+                          ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

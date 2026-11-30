@@ -16,6 +16,8 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
   final _queryCtrl  = TextEditingController();
   final _scrollCtrl = ScrollController();
   bool _loading = false;
+  bool _cancelledByUser = false;
+  _ChatMessage? _activeStreamMsg;
   final List<_ChatMessage> _messages = [];
 
   late AnimationController _pulseCtrl;
@@ -86,7 +88,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
       _activeSessionTitle = 'New Conversation';
       _messages.clear();
       _messages.add(_ChatMessage.system(
-        ApiService.isAdmin
+        ApiService.isCompanyAdmin
             ? 'Welcome to DocScope. As an **Administrator**, you have global clearance across all departmental document vaults (HR, Finance, IT, Legal). All queries are protected by prompt injection detection, faithfulness scoring, and conversational memory.'
             : 'Welcome to DocScope. Ask any question about your **${ApiService.department}** documents. All queries are protected by prompt injection detection, faithfulness scoring, and conversational memory.',
       ));
@@ -229,6 +231,24 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
     }
   }
 
+  void _stopGeneration() {
+    if (!_loading) return;
+    _cancelledByUser = true;
+    ApiService.cancelActiveStream();
+    final msg = _activeStreamMsg;
+    setState(() {
+      if (msg != null) {
+        msg.isStreaming = false;
+        msg.text = msg.text.trim().isEmpty
+            ? 'Generation stopped.'
+            : '${msg.text.trimRight()}\n\n*[Stopped by user]*';
+      }
+      _activeStreamMsg = null;
+      _loading = false;
+    });
+    _scrollToBottom();
+  }
+
   Future<void> _submit({String? retryText}) async {
     final text = (retryText ?? _queryCtrl.text).trim();
     if (text.isEmpty || _loading) return;
@@ -242,6 +262,8 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
     );
     setState(() {
       _loading = true;
+      _cancelledByUser = false;
+      _activeStreamMsg = placeholder;
       _messages.add(_ChatMessage.user(text));
       _messages.add(placeholder);
     });
@@ -318,7 +340,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
         }
       }
 
-      if (!receivedAnyEvent) {
+      if (!receivedAnyEvent && !_cancelledByUser) {
         // Empty stream / premature close -> invoke fallback
         try {
           final fallbackResult = await ApiService.askQuestion(
@@ -344,7 +366,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
         }
       }
     } catch (e) {
-      if (!receivedAnyEvent) {
+      if (!receivedAnyEvent && !_cancelledByUser) {
         try {
           final fallbackResult = await ApiService.askQuestion(
             text,
@@ -374,7 +396,10 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
       }
     } finally {
       if (mounted) {
-        setState(() => _loading = false);
+        setState(() {
+          _activeStreamMsg = null;
+          _loading = false;
+        });
         _scrollToBottom();
       }
     }
@@ -727,7 +752,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                ApiService.isAdmin
+                ApiService.isCompanyAdmin
                     ? (isMobile ? 'Superuser (All Vaults)' : 'Active · Global Superuser Vault (All Departments)')
                     : (isMobile ? '${ApiService.department} Vault' : 'Active · ${ApiService.department} Knowledge Base'),
                 style: DS.caption,
@@ -1086,7 +1111,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            ApiService.isAdmin
+                            ApiService.isCompanyAdmin
                                 ? 'All Knowledge Vaults (All Departments)'
                                 : 'All ${ApiService.department} Documents',
                             style: DS.sans(
@@ -1162,7 +1187,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                           child: Text(
                             selectedDoc != null
                                 ? selectedDoc.filename
-                                : (ApiService.isAdmin ? 'All Departments' : 'All ${ApiService.department} Docs'),
+                                : (ApiService.isCompanyAdmin ? 'All Departments' : 'All ${ApiService.department} Docs'),
                             style: DS.sans(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -1226,7 +1251,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                       decoration: InputDecoration.collapsed(
                         hintText: selectedDoc != null
                             ? 'Ask about ${selectedDoc.filename}'
-                            : (ApiService.isAdmin
+                            : (ApiService.isCompanyAdmin
                                 ? 'Ask across all vaults'
                                 : 'Ask your department'),
                         hintStyle: DS.sans(fontSize: 14, color: DS.textMuted),
@@ -1238,7 +1263,6 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
                       ),
                       onSubmitted: (_) => _submit(),
                       maxLines: 1,
-                      enabled: !_loading,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -1249,18 +1273,21 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
               ),
             ),
             const SizedBox(width: 10),
-            GestureDetector(
-              onTap: _loading ? null : _submit,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                width: 48, height: 48,
-                decoration: BoxDecoration(
-                  color: _loading ? DS.border : DS.primarySolid,
-                  borderRadius: BorderRadius.circular(DS.r8),
-                ),
-                child: Icon(
-                  _loading ? Icons.hourglass_top : Icons.send_rounded,
-                  color: Colors.white, size: 18,
+            Tooltip(
+              message: _loading ? 'Stop generating' : 'Send',
+              child: GestureDetector(
+                onTap: _loading ? _stopGeneration : _submit,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 48, height: 48,
+                  decoration: BoxDecoration(
+                    color: _loading ? DS.roseSolid : DS.primarySolid,
+                    borderRadius: BorderRadius.circular(DS.r8),
+                  ),
+                  child: Icon(
+                    _loading ? Icons.stop_rounded : Icons.send_rounded,
+                    color: Colors.white, size: 20,
+                  ),
                 ),
               ),
             ),
@@ -1271,7 +1298,7 @@ class _QueryScreenState extends State<QueryScreen> with TickerProviderStateMixin
   }
 
   Widget _quickPromptBtn() {
-    final prompts = ApiService.isAdmin
+    final prompts = ApiService.isCompanyAdmin
         ? [
             'What is the leave policy?',
             'What is the professional development budget?',

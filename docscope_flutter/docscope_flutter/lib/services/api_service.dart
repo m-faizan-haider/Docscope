@@ -14,14 +14,20 @@ class UploadFileInfo {
 
 class ApiService {
   static String? _customBaseUrl;
+  static const String _defaultMobileBaseUrl = 'http://localhost:8080';
 
   // Web connects to same origin (serve.py reverse proxies to backend :8080).
-  // Mobile/desktop reads configured server address from SharedPreferences.
+  // Mobile/desktop reads configured server address from SharedPreferences,
+  // defaulting to http://localhost:8080 (works out of the box with `adb reverse`).
   static String get baseUrl {
     if (kIsWeb) {
       return Uri.base.origin;
     }
-    return _customBaseUrl?.trim() ?? '';
+    final custom = _customBaseUrl?.trim();
+    if (custom != null && custom.isNotEmpty) {
+      return custom;
+    }
+    return _defaultMobileBaseUrl;
   }
 
   static bool get hasValidBaseUrl {
@@ -64,7 +70,7 @@ class ApiService {
       Uri.parse('$baseUrl/auth/login'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({'username': username, 'password': password}),
-    );
+    ).timeout(const Duration(seconds: 15));
 
     if (response.statusCode == 200) {
       final data = LoginResponse.fromJson(jsonDecode(response.body));
@@ -132,6 +138,28 @@ class ApiService {
     await prefs.remove('companyName');
   }
 
+  static Future<void> changePassword(String oldPassword, String newPassword) async {
+    _assertBaseUrl();
+    final response = await _sendWithAuth(() => http.post(
+          Uri.parse('$baseUrl/auth/change-password'),
+          headers: _authHeaders,
+          body: jsonEncode({
+            'old_password': oldPassword,
+            'new_password': newPassword,
+          }),
+        ));
+    if (response.statusCode != 200) {
+      String detail = 'Failed to change password';
+      try {
+        final body = jsonDecode(response.body);
+        if (body is Map && body['detail'] != null) {
+          detail = body['detail'].toString();
+        }
+      } catch (_) {}
+      throw Exception(detail);
+    }
+  }
+
   static Future<bool> refreshToken() async {
     if (_refreshToken == null) return false;
     _assertBaseUrl();
@@ -179,6 +207,8 @@ class ApiService {
   static bool get isLoggedIn => _token != null;
   static bool get isOwner => _role == 'owner';
   static bool get isAdmin => _role == 'admin';
+  static bool get isCompanyAdmin =>
+      isAdmin && (_department == null || _department!.isEmpty || _department == 'General');
   static bool get isEmployee => !isOwner && !isAdmin;
   static String get role => _role ?? '';
   static String get department => _department ?? '';
@@ -219,9 +249,9 @@ class ApiService {
         ..headers.addAll(_authHeaders)
         ..body = jsonEncode(payload);
 
-      // 120s timeout — CPU inference is slow
+      // 300s timeout — CPU inference can be slow
       final streamedResponse = await client.send(request).timeout(
-        const Duration(seconds: 120),
+        const Duration(seconds: 300),
         onTimeout: () => throw TimeoutException(
           'The AI model took too long to respond. Please try a shorter question.',
         ),
@@ -233,7 +263,7 @@ class ApiService {
           request = http.Request('POST', Uri.parse('$baseUrl/query/'))
             ..headers.addAll(_authHeaders)
             ..body = jsonEncode(payload);
-          final retried = await client.send(request).timeout(const Duration(seconds: 120));
+          final retried = await client.send(request).timeout(const Duration(seconds: 300));
           final body = await retried.stream.bytesToString();
           if (retried.statusCode == 200) {
             return QueryResult.fromJson(jsonDecode(body));
@@ -257,9 +287,18 @@ class ApiService {
     }
   }
 
+  static http.Client? _activeStreamClient;
+
+  /// Cancels any in-flight SSE query stream immediately.
+  static void cancelActiveStream() {
+    _activeStreamClient?.close();
+    _activeStreamClient = null;
+  }
+
   /// Streaming query with Server-Sent Events (SSE) and conversational memory.
   static Stream<Map<String, dynamic>> askQuestionStream(String queryText, {int? sessionId, int? docId}) async* {
     final client = http.Client();
+    _activeStreamClient = client;
     try {
       final payload = <String, dynamic>{'query_text': queryText};
       if (sessionId != null) payload['session_id'] = sessionId;
@@ -271,9 +310,9 @@ class ApiService {
         ..headers['Cache-Control'] = 'no-cache'
         ..body = jsonEncode(payload);
 
-      // 90s to get the first SSE event — Ollama cold start can take 60s on CPU
+      // 300s to get the first SSE event — Ollama cold start / long prompt eval on CPU
       var streamedResponse = await client.send(req).timeout(
-        const Duration(seconds: 90),
+        const Duration(seconds: 300),
         onTimeout: () => throw TimeoutException('The AI model took too long to respond. Please try again.'),
       );
 
@@ -283,7 +322,7 @@ class ApiService {
           req = http.Request('POST', Uri.parse('$baseUrl/query/stream'))
             ..headers.addAll(_authHeaders)
             ..body = jsonEncode(payload);
-          streamedResponse = await client.send(req).timeout(const Duration(seconds: 90));
+          streamedResponse = await client.send(req).timeout(const Duration(seconds: 300));
         }
       }
 
@@ -317,6 +356,9 @@ class ApiService {
         }
       }
     } finally {
+      if (identical(_activeStreamClient, client)) {
+        _activeStreamClient = null;
+      }
       client.close();
     }
   }
