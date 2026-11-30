@@ -36,7 +36,7 @@ This starts three services:
 On first run, the system automatically:
 - Creates all database tables
 - Seeds 4 departments: HR, Finance, IT, Legal
-- Creates a default admin: `username=admin`, `password=admin123`
+- Creates a default admin (when `SEED_ADMIN_PASSWORD` is configured in `.env`): `username=admin`, `password=<your-admin-password>`
 
 ### 3. Test it
 
@@ -74,7 +74,7 @@ Open http://localhost:8080/docs — this is the FastAPI auto-generated API docs 
 # 1. Login as admin
 curl -X POST http://localhost:8080/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username": "admin", "password": "admin123"}'
+  -d '{"username": "admin", "password": "<your-admin-password>"}'
 # → Copy the access_token
 
 # 2. Upload a document to HR department (dept_id=1)
@@ -87,12 +87,12 @@ curl -X POST http://localhost:8080/admin/upload \
 curl -X POST http://localhost:8080/admin/users \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"username": "hr_user", "password": "test123", "dept_id": 1, "role": "employee"}'
+  -d '{"username": "hr_user", "password": "<your-user-password>", "dept_id": 1, "role": "employee"}'
 
 # 4. Login as HR employee and query
 curl -X POST http://localhost:8080/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username": "hr_user", "password": "test123"}'
+  -d '{"username": "hr_user", "password": "<your-user-password>"}'
 
 curl -X POST http://localhost:8080/query/ \
   -H "Authorization: Bearer HR_USER_TOKEN" \
