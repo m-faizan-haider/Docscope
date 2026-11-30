@@ -1,0 +1,47 @@
+numpy<2.0
+# FastAPI + Server
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9
+
+# Database
+sqlalchemy==2.0.31
+psycopg2-binary==2.9.9
+alembic==1.13.2
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.1.3
+
+# Document Processing
+pdfplumber==0.11.2
+pytesseract==0.3.10
+pdf2image==1.17.0
+python-docx==1.1.2
+
+# Ollama API calls (for embeddings + LLM)
+httpx==0.27.0
+
+# BM25 keyword search (for hybrid retrieval)
+rank-bm25==0.2.2
+
+# ChromaDB client
+chromadb==0.5.0
+
+# Injection classifier (Module 3)
+scikit-learn==1.5.1
+
+# Utilities
+python-dotenv==1.0.1
+pydantic[email]==2.8.0
+pydantic-settings==2.4.0
+slowapi==0.1.10
+
+# ── Phase 2: Async processing ────────────────────────────────────────────────
+celery[redis]>=5.4.0          # Task queue (broker: Redis, backend: Redis)
+redis>=6.1.0,<9.0.0           # Redis client for Celery (kombu requires >=6.1.0; 8.1.0 installed)
+minio==7.2.7                  # MinIO S3-compatible object storage client
+
+# ── Phase 3: Reranker (cross-encoder accuracy boost) ──────────────────────────
+sentence-transformers>=2.7.0  # Cross-encoder reranker: ms-marco-MiniLM-L-6-v2 (~90MB download on first use)

@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Node / Web build artifacts
+node_modules/
+dist/
+
+# Flutter / Android build & IDE caches
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+**/build/
+**/.gradle/
+*.iml
+
+# Local runtime data
+docscope/backend/uploads/
+*.log
+*.tmp
+*.bak
