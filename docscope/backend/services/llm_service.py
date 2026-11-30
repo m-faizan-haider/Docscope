@@ -1,3 +1,4 @@
+import re
 import httpx
 from config import get_settings
 
@@ -24,12 +25,14 @@ def generate_answer(query: str, context_chunks: list[str], conversation_history:
     if not context_chunks:
         return "No relevant documents found in your department."
 
-    # Format context with chunk numbers (capped to keep prompt fast on CPU)
+    # Format context with chunk numbers (collapse form blank lines so rules at bottom aren't truncated)
     formatted_context = ""
     for i, chunk in enumerate(context_chunks, 1):
-        trimmed = chunk.strip()
-        if len(trimmed) > 1200:
-            trimmed = trimmed[:1200] + "..."
+        trimmed = re.sub(r"_{3,}", "___", chunk.strip())
+        trimmed = re.sub(r"-{3,}", "---", trimmed)
+        trimmed = re.sub(r"\s{2,}", " ", trimmed)
+        if len(trimmed) > 1650:
+            trimmed = trimmed[:1650] + "..."
         formatted_context += f"\n--- Document Chunk {i} ---\n{trimmed}\n"
 
     user_message = f"""Context documents from the employee's department:
@@ -58,10 +61,10 @@ For factual document questions, answer using ONLY the context above. If the answ
                 "think": False,
                 "options": {
                     "temperature": 0.3,
-                    "num_predict": 200,   # concise answers, faster on CPU
+                    "num_predict": 400,   # allow multi-part answers to finish
                     "top_p": 0.9,
-                    "num_ctx": 2048,
-                    "num_thread": 6,
+                    "num_ctx": 2560,
+                    "num_thread": 4,
                 },
             },
             timeout=600.0,  # CPU inference can be slow
@@ -98,9 +101,11 @@ async def generate_answer_stream(query: str, context_chunks: list[str], conversa
 
     formatted_context = ""
     for i, chunk in enumerate(context_chunks, 1):
-        trimmed = chunk.strip()
-        if len(trimmed) > 1200:
-            trimmed = trimmed[:1200] + "..."
+        trimmed = re.sub(r"_{3,}", "___", chunk.strip())
+        trimmed = re.sub(r"-{3,}", "---", trimmed)
+        trimmed = re.sub(r"\s{2,}", " ", trimmed)
+        if len(trimmed) > 1650:
+            trimmed = trimmed[:1650] + "..."
         formatted_context += f"\n--- Document Chunk {i} ---\n{trimmed}\n"
 
     user_message = f"""Context documents from the employee's department:
@@ -131,10 +136,10 @@ For factual document questions, answer using ONLY the context above. If the answ
                     "think": False,
                     "options": {
                         "temperature": 0.3,
-                        "num_predict": 200,   # concise answers, faster on CPU
+                        "num_predict": 400,   # allow multi-part answers to finish
                         "top_p": 0.9,
-                        "num_ctx": 2048,
-                        "num_thread": 6,
+                        "num_ctx": 2560,
+                        "num_thread": 4,
                     },
                 },
             ) as response:

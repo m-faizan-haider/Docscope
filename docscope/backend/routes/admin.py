@@ -247,6 +247,8 @@ def list_users(
     query = db.query(User).filter(User.role != "owner")
     if admin.company_id is not None:
         query = query.filter(User.company_id == admin.company_id)
+    if admin.dept_id is not None:
+        query = query.filter(User.dept_id == admin.dept_id)
     users = query.all()
 
     return [
@@ -727,7 +729,9 @@ def list_documents(
         ]
         query = query.filter(Document.dept_id.in_(company_dept_ids))
 
-    if dept_id:
+    if admin.dept_id is not None:
+        query = query.filter(Document.dept_id == admin.dept_id)
+    elif dept_id:
         query = query.filter(Document.dept_id == dept_id)
 
     docs = query.order_by(Document.uploaded_at.desc()).all()
@@ -802,31 +806,58 @@ def get_dashboard_stats(
     if admin.company_id is not None:
         company = db.query(Company).filter(Company.company_id == admin.company_id).first()
         company_name = company.name if company else "Company Admin"
-        company_dept_ids = [
-            d.dept_id for d in db.query(Department).filter(Department.company_id == admin.company_id).all()
-        ]
-        total_users = db.query(User).filter(User.company_id == admin.company_id).count()
-        total_documents = (
-            db.query(Document).filter(Document.dept_id.in_(company_dept_ids)).count()
-            if company_dept_ids else 0
-        )
-        total_queries = (
-            db.query(Query).join(User).filter(User.company_id == admin.company_id).count()
-        )
-        blocked_queries = (
-            db.query(Query)
-            .join(User)
-            .filter(User.company_id == admin.company_id, Query.was_blocked == True)
-            .count()
-        )
-        flagged_responses = (
-            db.query(Response)
-            .join(Query)
-            .join(User)
-            .filter(User.company_id == admin.company_id, Response.is_flagged == True)
-            .count()
-        )
-        active_alerts = db.query(AdminAlert).filter(AdminAlert.is_resolved == False).count()
+        if admin.dept_id is not None:
+            dept_obj = db.query(Department).filter(Department.dept_id == admin.dept_id).first()
+            if dept_obj:
+                company_name = f"{company_name} — {dept_obj.dept_name}"
+            total_users = db.query(User).filter(User.company_id == admin.company_id, User.dept_id == admin.dept_id).count()
+            total_documents = db.query(Document).filter(Document.dept_id == admin.dept_id).count()
+            total_queries = db.query(Query).join(User).filter(User.company_id == admin.company_id, User.dept_id == admin.dept_id).count()
+            blocked_queries = (
+                db.query(Query).join(User)
+                .filter(User.company_id == admin.company_id, User.dept_id == admin.dept_id, Query.was_blocked == True)
+                .count()
+            )
+            flagged_responses = (
+                db.query(Response).join(Query).join(User)
+                .filter(User.company_id == admin.company_id, User.dept_id == admin.dept_id, Response.is_flagged == True)
+                .count()
+            )
+            active_alerts = (
+                db.query(AdminAlert).join(User)
+                .filter(User.company_id == admin.company_id, User.dept_id == admin.dept_id, AdminAlert.is_resolved == False)
+                .count()
+            )
+        else:
+            company_dept_ids = [
+                d.dept_id for d in db.query(Department).filter(Department.company_id == admin.company_id).all()
+            ]
+            total_users = db.query(User).filter(User.company_id == admin.company_id).count()
+            total_documents = (
+                db.query(Document).filter(Document.dept_id.in_(company_dept_ids)).count()
+                if company_dept_ids else 0
+            )
+            total_queries = (
+                db.query(Query).join(User).filter(User.company_id == admin.company_id).count()
+            )
+            blocked_queries = (
+                db.query(Query)
+                .join(User)
+                .filter(User.company_id == admin.company_id, Query.was_blocked == True)
+                .count()
+            )
+            flagged_responses = (
+                db.query(Response)
+                .join(Query)
+                .join(User)
+                .filter(User.company_id == admin.company_id, Response.is_flagged == True)
+                .count()
+            )
+            active_alerts = (
+                db.query(AdminAlert).join(User)
+                .filter(User.company_id == admin.company_id, AdminAlert.is_resolved == False)
+                .count()
+            )
 
         return DashboardStats(
             company_name=company_name,
@@ -861,6 +892,8 @@ def get_audit_logs(
     query = db.query(Query)
     if admin.company_id is not None:
         query = query.join(User).filter(User.company_id == admin.company_id)
+        if admin.dept_id is not None:
+            query = query.filter(User.dept_id == admin.dept_id)
 
     queries = query.order_by(Query.timestamp.desc()).limit(limit).all()
 
@@ -894,6 +927,8 @@ def export_audit_logs_csv(
     query = db.query(Query)
     if admin.company_id is not None:
         query = query.join(User).filter(User.company_id == admin.company_id)
+        if admin.dept_id is not None:
+            query = query.filter(User.dept_id == admin.dept_id)
 
     queries = query.order_by(Query.timestamp.desc()).all()
 
@@ -956,6 +991,8 @@ def export_audit_logs_report(
     query = db.query(Query)
     if admin.company_id is not None:
         query = query.join(User).filter(User.company_id == admin.company_id)
+        if admin.dept_id is not None:
+            query = query.filter(User.dept_id == admin.dept_id)
 
     total_queries = query.count()
     blocked_queries = query.filter(Query.was_blocked == True).count()

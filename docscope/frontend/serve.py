@@ -81,7 +81,7 @@ class ProxyAndStaticHandler(http.server.SimpleHTTPRequestHandler):
             content_length = int(self.headers.get("Content-Length", 0))
             body = self.rfile.read(content_length) if content_length > 0 else None
 
-            conn = http.client.HTTPConnection(BACKEND_HOST, BACKEND_PORT, timeout=150)
+            conn = http.client.HTTPConnection(BACKEND_HOST, BACKEND_PORT, timeout=300)
             
             # Forward headers, excluding hop-by-hop
             req_headers = {}

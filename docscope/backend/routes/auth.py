@@ -1,9 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
 from database import get_db
 from models import User
 from schemas import LoginRequest, RefreshRequest, TokenResponse
+from auth.dependencies import get_current_user
 from auth.jwt_handler import (
     create_access_token,
     create_refresh_token,
@@ -114,3 +116,30 @@ def refresh_token(request: RefreshRequest, db: Session = Depends(get_db)):
         company_id=comp_id,
         company_name=comp_name,
     )
+
+
+class ChangePasswordRequest(BaseModel):
+    old_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
+@router.post("/change-password")
+def change_password(
+    request: ChangePasswordRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Allow any authenticated user to optionally replace their own password."""
+    if not pwd_context.verify(request.old_password, current_user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Current password is incorrect",
+        )
+    if request.old_password == request.new_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="New password must be different from current password",
+        )
+    current_user.password_hash = pwd_context.hash(request.new_password)
+    db.commit()
+    return {"message": "Password changed successfully"}

@@ -96,7 +96,10 @@ async def _retrieve_scoped_chunks(
         if role_str == "owner":
             pass
         elif role_str == "admin":
-            if (
+            if current_user.dept_id is not None:
+                if target_doc.dept_id != current_user.dept_id:
+                    raise HTTPException(status_code=403, detail="Forbidden: Document is outside your department")
+            elif (
                 target_doc.department
                 and current_user.company_id is not None
                 and target_doc.department.company_id != current_user.company_id
@@ -119,7 +122,7 @@ async def _retrieve_scoped_chunks(
         )
         return _deduplicate_chunks(chunks, max_k=3)
 
-    if role_str == "admin":
+    if role_str == "admin" and current_user.dept_id is None:
         departments_q = db.query(Department)
         if current_user.company_id is not None:
             departments_q = departments_q.filter(Department.company_id == current_user.company_id)
@@ -234,7 +237,7 @@ async def ask_question(
             "role": m.role,
             "content": m.content[:300] if m.role == "assistant" else m.content,
         }
-        for m in history_msgs[-4:]
+        for m in history_msgs[-2:]
     ]
 
     # Save user message to chat session
@@ -325,7 +328,7 @@ async def ask_question(
 
     # ── Cross-encoder reranker ──
     if chunks:
-        chunks = await asyncio.to_thread(rerank, query_text, chunks, 4)
+        chunks = await asyncio.to_thread(rerank, query_text, chunks, 2)
 
     source_texts = [c["text"] for c in chunks] if chunks else []
 
@@ -494,7 +497,7 @@ async def ask_question_stream(
             "role": m.role,
             "content": m.content[:300] if m.role == "assistant" else m.content,
         }
-        for m in history_msgs[-4:]
+        for m in history_msgs[-2:]
     ]
 
     # Save user message
@@ -601,7 +604,7 @@ async def ask_question_stream(
 
     # ── Cross-encoder reranker ──
     if chunks:
-        chunks = await asyncio.to_thread(rerank, query_text, chunks, 4)
+        chunks = await asyncio.to_thread(rerank, query_text, chunks, 2)
 
     source_texts = [c["text"] for c in chunks] if chunks else []
 
@@ -892,7 +895,10 @@ def view_document_with_chunks(
     if role_str == "owner":
         pass
     elif role_str == "admin":
-        if current_user.company_id is not None and dept.company_id != current_user.company_id:
+        if current_user.dept_id is not None:
+            if doc.dept_id != current_user.dept_id:
+                raise HTTPException(status_code=403, detail="Forbidden: Document is outside your department.")
+        elif current_user.company_id is not None and dept.company_id != current_user.company_id:
             raise HTTPException(status_code=403, detail="Forbidden: You cannot access documents of another company.")
     else:
         if current_user.dept_id != doc.dept_id:
@@ -935,7 +941,10 @@ async def summarize_document(
     if role_str == "owner":
         pass
     elif role_str == "admin":
-        if current_user.company_id is not None and dept.company_id != current_user.company_id:
+        if current_user.dept_id is not None:
+            if doc.dept_id != current_user.dept_id:
+                raise HTTPException(status_code=403, detail="Forbidden: Document is outside your department.")
+        elif current_user.company_id is not None and dept.company_id != current_user.company_id:
             raise HTTPException(status_code=403, detail="Forbidden: You cannot access documents of another company.")
     else:
         if current_user.dept_id != doc.dept_id:
@@ -1019,7 +1028,9 @@ def list_accessible_documents(
     if role_str == "owner":
         pass
     elif role_str == "admin":
-        if current_user.company_id is not None:
+        if current_user.dept_id is not None:
+            query = query.filter(Document.dept_id == current_user.dept_id)
+        elif current_user.company_id is not None:
             company_dept_ids = [
                 d.dept_id for d in db.query(Department).filter(Department.company_id == current_user.company_id).all()
             ]
