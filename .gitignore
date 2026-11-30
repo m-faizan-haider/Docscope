@@ -28,6 +28,7 @@ dist/
 
 # Local runtime data
 docscope/backend/uploads/
+CREDENTIALS_LOCAL.txt
 *.log
 *.tmp
 *.bak

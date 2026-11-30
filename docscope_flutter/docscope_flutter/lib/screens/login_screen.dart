@@ -615,50 +615,6 @@ class _LoginScreenState extends State<LoginScreen>
           ),
           const SizedBox(height: 18),
 
-          // 1-Click Fast Presentation Demo Logins
-          Row(
-            children: [
-              Expanded(child: Divider(color: DS.border.withOpacity(0.4))),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  '1-CLICK DEMO ACCESS',
-                  style: DS.sans(fontSize: 10, fontWeight: FontWeight.w700, color: DS.textMuted, letterSpacing: 0.5),
-                ),
-              ),
-              Expanded(child: Divider(color: DS.border.withOpacity(0.4))),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: [
-              SizedBox(
-                width: 145,
-                child: _demoRolePill(
-                  label: 'Faizan (Owner)',
-                  icon: Icons.shield_rounded,
-                  color: DS.textSecondary,
-                  user: 'faizan',
-                  pass: const String.fromEnvironment('DEMO_OWNER_PASS'),
-                ),
-              ),
-              SizedBox(
-                width: 145,
-                child: _demoRolePill(
-                  label: 'Apex (Admin)',
-                  icon: Icons.apartment_rounded,
-                  color: DS.textSecondary,
-                  user: 'admin',
-                  pass: const String.fromEnvironment('DEMO_ADMIN_PASS'),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-
           // Divider
           Divider(color: DS.border.withOpacity(0.5)),
           const SizedBox(height: 10),
@@ -699,52 +655,6 @@ class _LoginScreenState extends State<LoginScreen>
           ),
           const SizedBox(height: 10),
         ],
-      ),
-    );
-  }
-
-  Widget _demoRolePill({
-    required String label,
-    required IconData icon,
-    required Color color,
-    required String user,
-    required String pass,
-  }) {
-    return Material(
-      color: color.withOpacity(0.08),
-      borderRadius: BorderRadius.circular(DS.r8),
-      child: InkWell(
-        onTap: () {
-          _usernameCtrl.text = user;
-          if (pass.isNotEmpty) {
-            _passwordCtrl.text = pass;
-            _login();
-          } else {
-            _passwordCtrl.clear();
-          }
-        },
-        borderRadius: BorderRadius.circular(DS.r8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(DS.r8),
-            border: Border.all(color: DS.border),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 13, color: color),
-              const SizedBox(width: 5),
-              Flexible(
-                child: Text(
-                  label,
-                  style: DS.sans(fontSize: 11, fontWeight: FontWeight.w600, color: color),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
