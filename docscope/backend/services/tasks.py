@@ -88,6 +88,7 @@ def process_document_task(self, doc_id: int, file_path: str, collection_name: st
         # ── Step 6: Mark ready ─────────────────────────────────────────────
         doc.status = "ready"
         doc.chunk_count = len(chunks)
+        doc.error_message = None
         db.commit()
         logger.info(f"[Task] doc_id={doc_id} → ready ({len(chunks)} chunks)")
         return {"status": "ready", "doc_id": doc_id, "chunk_count": len(chunks)}
