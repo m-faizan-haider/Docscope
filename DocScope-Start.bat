@@ -6,7 +6,7 @@ echo             DOCSCOPE SOVEREIGN DOCUMENT INTELLIGENCE
 echo                Air-Gapped Enterprise Edition
 echo ===================================================================
 echo.
-echo [1/3] Verifying background Docker services...
+echo [1/4] Verifying background Docker services...
 
 REM Check if docker command exists on this computer
 where docker >nul 2>&1
@@ -60,12 +60,32 @@ exit /b 1
 :DOCKER_READY
 echo [OK] Docker engine is active and ready.
 echo.
-echo [2/3] Initializing DocScope AI vector vaults and database...
+echo [2/4] Initializing DocScope AI vector vaults and database...
 cd /d "%~dp0docscope"
+if not exist ".env" (
+    if exist ".env.example" (
+        echo [*] First run detected: creating .env from .env.example...
+        copy /Y ".env.example" ".env" >nul
+    )
+)
 docker compose up -d
 
 echo.
-echo [3/3] Starting DocScope Web Portal...
+echo [3/4] Checking AI models in docscope-ollama-1...
+docker exec docscope-ollama-1 ollama list 2>nul | findstr /i "qwen2.5:3b" >nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [*] Downloading qwen2.5:3b ^(first run only, ~1.9 GB^)...
+    docker exec docscope-ollama-1 ollama pull qwen2.5:3b
+)
+docker exec docscope-ollama-1 ollama list 2>nul | findstr /i "nomic-embed-text" >nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [*] Downloading nomic-embed-text ^(first run only, ~274 MB^)...
+    docker exec docscope-ollama-1 ollama pull nomic-embed-text
+)
+echo [OK] AI models ready.
+
+echo.
+echo [4/4] Starting DocScope Web Portal...
 netstat -ano | find "3000" | find "LISTENING" >nul 2>&1
 if %ERRORLEVEL% NEQ 0 (
     start "DocScope Web" /MIN python "%~dp0docscope\frontend\serve.py"

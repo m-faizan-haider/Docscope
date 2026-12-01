@@ -96,6 +96,8 @@ async def _warmup_ollama():
         import httpx
         from services.llm_service import OLLAMA_CHAT_URL, LLM_MODEL
         from services.hallucination_detector import EMBED_MODEL
+        from services.reranker import rerank
+        await asyncio.to_thread(rerank, "warmup", [{"text": "warmup"}], 1)
         async with httpx.AsyncClient(timeout=120.0) as client:
             # Warm up LLM — give it 2 minutes to load on CPU
             await client.post(
