@@ -216,6 +216,11 @@ def health_check():
     }
 
 
+@app.get("/health", tags=["Health"])
+def health_alias():
+    return {"status": "ok"}
+
+
 @app.get("/register/info", tags=["Public"])
 def registration_info():
     """Public endpoint: returns registration form metadata (industries, plans, deployment options)."""
