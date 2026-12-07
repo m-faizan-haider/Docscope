@@ -61,7 +61,7 @@ For factual document questions, answer using ONLY the context above. If the answ
                 "think": False,
                 "options": {
                     "temperature": 0.3,
-                    "num_predict": 400,   # allow multi-part answers to finish
+                    "num_predict": 550,   # allow multi-part answers to finish
                     "top_p": 0.9,
                     "num_ctx": 2560,
                     "num_thread": 4,
@@ -136,7 +136,7 @@ For factual document questions, answer using ONLY the context above. If the answ
                     "think": False,
                     "options": {
                         "temperature": 0.3,
-                        "num_predict": 400,   # allow multi-part answers to finish
+                        "num_predict": 550,   # allow multi-part answers to finish
                         "top_p": 0.9,
                         "num_ctx": 2560,
                         "num_thread": 4,
